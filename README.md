@@ -1,7 +1,7 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-11-30 02:47:24
+Last updated: 2026-11-30 19:09:26
 
 ## Updates This Week (2026-11-24 to 2026-11-30)
 
@@ -13,6 +13,12 @@ Last updated: 2026-11-30 02:47:24
 - gpt-6.1-sol-healthcare (added: 2026-11-24)
 - gpt-6.2-astra-healthcare (added: 2026-11-24)
 - gpt-6.2-sol-healthcare (added: 2026-11-24)
+
+### Anthropic
+
+**Deleted**
+
+- claude-sonnet-4-5-20250929 (deleted: 2026-11-30)
 
 ### NVIDIA
 
@@ -26,7 +32,7 @@ Model counts shown as: **Available/Deleted**
 
 **OpenAI**: 105/104
 
-**Anthropic**: 15/13
+**Anthropic**: 14/14
 
 **Gemini**: 50/117
 
@@ -282,10 +288,10 @@ Model counts shown as: **Available/Deleted**
 - claude-opus-4-6 (added: 2026-02-05)
 - claude-opus-4-5-20251101 (added: 2025-11-24)
 - claude-haiku-4-5-20251001 (added: 2025-10-15)
-- claude-sonnet-4-5-20250929 (added: 2025-09-29)
 
 ### Deleted Models
 
+- claude-sonnet-4-5-20250929 (deleted: 2026-11-30)
 - claude-opus-4-1-20250805 (deleted: 2026-08-05)
 - claude-sonnet-4-20250514 (deleted: 2026-06-15)
 - claude-opus-4-20250514 (deleted: 2026-06-15)
