@@ -1,9 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-11-24 17:33:46
+Last updated: 2026-11-30 02:43:24
 
-## Updates This Week (2026-11-18 to 2026-11-24)
+## Updates This Week (2026-11-24 to 2026-11-30)
 
 ### OpenAI
 
@@ -13,37 +13,12 @@ Last updated: 2026-11-24 17:33:46
 - gpt-6.1-sol-healthcare (added: 2026-11-24)
 - gpt-6.2-astra-healthcare (added: 2026-11-24)
 - gpt-6.2-sol-healthcare (added: 2026-11-24)
-- gpt-live-1.1 (added: 2026-11-19)
 
-### Gemini
-
-**Added**
-
-- models/gemini-4-neon (added: 2026-11-18)
+### NVIDIA
 
 **Deleted**
 
-- models/deep-research-pro-preview-12-2025 (deleted: 2026-11-20)
-
-### Grok
-
-**Deleted**
-
-- grok-build-0.1 (deleted: 2026-11-19)
-
-### Mistral
-
-**Deleted**
-
-- labs-leanstral-1-5 (deleted: 2026-11-18)
-- labs-leanstral-1-5-1 (deleted: 2026-11-18)
-
-### Qwen
-
-**Added**
-
-- mindlab/macaron-v1.1-venti-pro (added: 2026-11-20)
-- qwen4-max (added: 2026-11-18)
+- nvidia/nemotron-3.5-content-safety (deleted: 2026-11-30)
 
 ## Summary
 
@@ -67,7 +42,7 @@ Model counts shown as: **Available/Deleted**
 
 **Meta**: 10/1
 
-**NVIDIA**: 7/0
+**NVIDIA**: 6/1
 
 **Z.AI**: 17/0
 
@@ -973,11 +948,14 @@ Model counts shown as: **Available/Deleted**
 
 - nvidia/nemotron-3.5-super-vl (added: 2026-10-15)
 - nvidia/switchyard (added: 2026-10-02)
-- nvidia/nemotron-3.5-content-safety (added: 2026-09-03)
 - nvidia/nemotron-3.5-lightning (added: 2026-08-11)
 - nvidia/nemotron-3-ultra-550b-a55b (added: 2026-07-27)
 - nvidia/nemotron-3-super-120b-a12b (added: 2026-07-27)
 - nvidia/nemotron-3-nano-30b-a3b (added: 2026-07-27)
+
+### Deleted Models
+
+- nvidia/nemotron-3.5-content-safety (deleted: 2026-11-30)
 
 ## Z.AI
 
