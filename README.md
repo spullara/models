@@ -1,9 +1,17 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-01 13:21:28
+Last updated: 2026-12-01 18:17:25
 
 ## Updates This Week (2026-11-25 to 2026-12-01)
+
+### OpenAI
+
+**Deleted**
+
+- chatgpt-image-latest (deleted: 2026-12-01)
+- gpt-image-1-mini (deleted: 2026-12-01)
+- gpt-image-1.5 (deleted: 2026-12-01)
 
 ### Anthropic
 
@@ -27,7 +35,7 @@ Last updated: 2026-12-01 13:21:28
 
 Model counts shown as: **Available/Deleted**
 
-**OpenAI**: 105/104
+**OpenAI**: 102/107
 
 **Anthropic**: 14/14
 
@@ -101,8 +109,6 @@ Model counts shown as: **Available/Deleted**
 - gpt-5.3-codex (added: 2026-02-24)
 - gpt-realtime-1.5 (added: 2026-02-23)
 - gpt-audio-1.5 (added: 2026-02-23)
-- chatgpt-image-latest (added: 2025-12-17)
-- gpt-image-1.5 (added: 2025-12-16)
 - gpt-realtime-mini-2025-12-15 (added: 2025-12-15)
 - gpt-audio-mini-2025-12-15 (added: 2025-12-15)
 - gpt-4o-mini-tts-2025-12-15 (added: 2025-12-15)
@@ -119,7 +125,6 @@ Model counts shown as: **Available/Deleted**
 - gpt-5-search-api-2025-10-14 (added: 2025-10-14)
 - gpt-5-search-api (added: 2025-10-14)
 - gpt-realtime-mini (added: 2025-10-06)
-- gpt-image-1-mini (added: 2025-10-06)
 - gpt-audio-mini (added: 2025-10-06)
 - gpt-5-pro-2025-10-06 (added: 2025-10-06)
 - gpt-5-pro (added: 2025-10-06)
@@ -162,6 +167,9 @@ Model counts shown as: **Available/Deleted**
 
 ### Deleted Models
 
+- gpt-image-1.5 (deleted: 2026-12-01)
+- gpt-image-1-mini (deleted: 2026-12-01)
+- chatgpt-image-latest (deleted: 2026-12-01)
 - sora-2-pro (deleted: 2026-11-05)
 - sora-2 (deleted: 2026-11-05)
 - o4-mini-deep-research-2025-06-26 (deleted: 2026-11-04)
