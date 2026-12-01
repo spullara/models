@@ -1,24 +1,21 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-11-30 19:09:26
+Last updated: 2026-12-01 13:21:28
 
-## Updates This Week (2026-11-24 to 2026-11-30)
-
-### OpenAI
-
-**Added**
-
-- gpt-6-astra-healthcare (added: 2026-11-24)
-- gpt-6.1-sol-healthcare (added: 2026-11-24)
-- gpt-6.2-astra-healthcare (added: 2026-11-24)
-- gpt-6.2-sol-healthcare (added: 2026-11-24)
+## Updates This Week (2026-11-25 to 2026-12-01)
 
 ### Anthropic
 
 **Deleted**
 
 - claude-sonnet-4-5-20250929 (deleted: 2026-11-30)
+
+### Qwen
+
+**Added**
+
+- decision-model (added: 2026-12-01)
 
 ### NVIDIA
 
@@ -44,7 +41,7 @@ Model counts shown as: **Available/Deleted**
 
 **Kimi**: 6/14
 
-**Qwen**: 104/113
+**Qwen**: 105/113
 
 **Meta**: 10/1
 
@@ -708,6 +705,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- decision-model (added: 2026-12-01)
 - mindlab/macaron-v1.1-venti-pro (added: 2026-11-20)
 - qwen4-max (added: 2026-11-18)
 - kimi-k3.1-pro (added: 2026-11-13)
