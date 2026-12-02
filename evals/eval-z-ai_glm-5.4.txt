@@ -1,0 +1,92 @@
+Model: z-ai/glm-5.4
+Provider: openrouter
+Evaluated: 2026-12-02T05:18:07.379096+00:00
+
+=== TIMING ===
+Response time: 29.03s
+
+=== CODE EXTRACTION ===
+Method: markdown_python
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+```python
+from functools import lru_cache
+
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    n = len(grid)
+
+    @lru_cache(maxsize=None)
+    def best(r: int, c: int, k: int) -> tuple[int, str]:
+        """Max sum (including grid[r][c]) and move string from (r,c) to (n-1,n-1).
+        k = number of moves already made, mod 3."""
+        if r == n - 1 and c == n - 1:
+            return grid[r][c], ""
+
+        must_diag = ((k + 1) % 3 == 0)            # moves 3, 6, 9, ... are forced-diagonal
+        diag_ok = r + 1 < n and c + 1 < n          # diagonal possible from here?
+
+        options = []
+        if diag_ok:                                # X always allowed (mandatory when forced & possible)
+            options.append(('X', r + 1, c + 1))
+        if not (must_diag and diag_ok):            # R/D allowed unless forced onto a possible diagonal
+            if c + 1 < n:
+                options.append(('R', r, c + 1))
+            if r + 1 < n:
+                options.append(('D', r + 1, c))
+
+        best_sum: int | None = None
+        best_path = ""
+        for mv, nr, nc in options:
+            s, p = best(nr, nc, (k + 1) % 3)
+            total = grid[r][c] + s
+            if best_sum is None or total > best_sum:
+                best_sum, best_path = total, mv + p
+        return best_sum, best_path
+
+    return best(0, 0, 0)
+```
+
+No live data is needed for this — it's a self-contained algorithm. The solution uses memoized DP over state `(row, col, moves_made % 3)`, since the forced-diagonal rule only depends on the move count modulo 3. When a forced move is due and the diagonal is in bounds, only `X` is offered; otherwise all in-bounds moves are considered. Complexity is O(n²·3) states with O(n) string building per state.
+
+=== EXTRACTED CODE ===
+from functools import lru_cache
+
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    n = len(grid)
+
+    @lru_cache(maxsize=None)
+    def best(r: int, c: int, k: int) -> tuple[int, str]:
+        """Max sum (including grid[r][c]) and move string from (r,c) to (n-1,n-1).
+        k = number of moves already made, mod 3."""
+        if r == n - 1 and c == n - 1:
+            return grid[r][c], ""
+
+        must_diag = ((k + 1) % 3 == 0)            # moves 3, 6, 9, ... are forced-diagonal
+        diag_ok = r + 1 < n and c + 1 < n          # diagonal possible from here?
+
+        options = []
+        if diag_ok:                                # X always allowed (mandatory when forced & possible)
+            options.append(('X', r + 1, c + 1))
+        if not (must_diag and diag_ok):            # R/D allowed unless forced onto a possible diagonal
+            if c + 1 < n:
+                options.append(('R', r, c + 1))
+            if r + 1 < n:
+                options.append(('D', r + 1, c))
+
+        best_sum: int | None = None
+        best_path = ""
+        for mv, nr, nc in options:
+            s, p = best(nr, nc, (k + 1) % 3)
+            total = grid[r][c] + s
+            if best_sum is None or total > best_sum:
+                best_sum, best_path = total, mv + p
+        return best_sum, best_path
+
+    return best(0, 0, 0)
