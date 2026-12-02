@@ -1,9 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-01 18:17:25
+Last updated: 2026-12-02 05:18:52
 
-## Updates This Week (2026-11-25 to 2026-12-01)
+## Updates This Week (2026-11-26 to 2026-12-02)
 
 ### OpenAI
 
@@ -31,6 +31,12 @@ Last updated: 2026-12-01 18:17:25
 
 - nvidia/nemotron-3.5-content-safety (deleted: 2026-11-30)
 
+### Z.AI
+
+**Added**
+
+- z-ai/glm-5.4 (added: 2026-12-02)
+
 ## Summary
 
 Model counts shown as: **Available/Deleted**
@@ -55,7 +61,7 @@ Model counts shown as: **Available/Deleted**
 
 **NVIDIA**: 6/1
 
-**Z.AI**: 17/0
+**Z.AI**: 18/0
 
 
 ## OpenAI
@@ -973,6 +979,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- z-ai/glm-5.4 (added: 2026-12-02)
 - z-ai/glm-5.3-flashx-legal (added: 2026-11-02)
 - z-ai/glm-5.3-prime (added: 2026-09-23)
 - z-ai/glm-5.3-flashx (added: 2026-09-18)
