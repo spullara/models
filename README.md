@@ -1,7 +1,7 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-02 16:34:24
+Last updated: 2026-12-02 18:30:26
 
 ## Updates This Week (2026-11-26 to 2026-12-02)
 
@@ -21,9 +21,9 @@ Last updated: 2026-12-02 16:34:24
 
 ### Mistral
 
-**Added**
+**Deleted**
 
-- zai-glm-5-4 (added: 2026-12-02)
+- zai-glm-5-4 (deleted: 2026-12-02)
 
 ### Qwen
 
@@ -55,7 +55,7 @@ Model counts shown as: **Available/Deleted**
 
 **Grok**: 12/23
 
-**Mistral**: 52/79
+**Mistral**: 51/80
 
 **DeepSeek**: 2/4
 
@@ -545,7 +545,6 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
-- zai-glm-5-4 (added: 2026-12-02)
 - voxtral-small-transcribe-3-0 (added: 2026-10-20)
 - voxtral-small-transcribe-3 (added: 2026-10-20)
 - voxtral-mini-tts-3-0 (added: 2026-10-20)
@@ -600,6 +599,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Deleted Models
 
+- zai-glm-5-4 (deleted: 2026-12-02)
 - labs-leanstral-1-5-1 (deleted: 2026-11-18)
 - labs-leanstral-1-5 (deleted: 2026-11-18)
 - voxtral-mini-tts-3-1 (deleted: 2026-11-17)
