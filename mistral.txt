@@ -49,4 +49,3 @@ voxtral-small-2507
 voxtral-small-latest
 voxtral-small-transcribe-3
 voxtral-small-transcribe-3-0
-zai-glm-5-4
