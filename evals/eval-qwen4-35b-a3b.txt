@@ -1,0 +1,200 @@
+Model: qwen4-35b-a3b
+Provider: qwen
+Evaluated: 2026-12-04T10:54:08.683770+00:00
+
+=== TIMING ===
+Response time: 16.4s
+
+=== CODE EXTRACTION ===
+Method: markdown_python
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+```python
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """
+    Find the path from the top-left cell to the bottom-right cell of a grid that
+    maximizes the sum of the visited cells.
+
+    Moves:
+        R -> right   (row, col+1)
+        D -> down    (row+1, col)
+        X -> diagonal down-right (row+1, col+1)
+
+    Constraint:
+        The 3rd, 6th, 9th, ... move of the path MUST be diagonal ('X') whenever a
+        diagonal move is possible from the current position (i.e. not already in the
+        last row or the last column).  If a diagonal move is not possible on such a
+        turn, R or D may be used instead.
+
+    Returns:
+        (maximum_sum, path_string)
+    """
+    if not grid or not grid[0]:
+        return (0, "")
+
+    rows = len(grid)
+    cols = len(grid[0])
+    NEG = float("-inf")
+
+    # dp[i][j][r] = best sum reaching (i, j) having made r = (moves so far) % 3 moves
+    dp = [[[NEG] * 3 for _ in range(cols)] for _ in range(rows)]
+    dp[0][0][0] = grid[0][0]
+
+    # parent[i][j][r] = (prev_i, prev_j, prev_r, move_char)
+    parent = [[[None] * 3 for _ in range(cols)] for _ in range(rows)]
+
+    moves = (('R', 0, 1), ('D', 1, 0), ('X', 1, 1))
+
+    for i in range(rows):
+        for j in range(cols):
+            for r in range(3):
+                cur = dp[i][j][r]
+                if cur == NEG:
+                    continue
+
+                # If r == 2 the next move is the 3rd/6th/9th... move -> must be diagonal
+                must_be_diagonal = (r == 2)
+
+                for ch, di, dj in moves:
+                    ni, nj = i + di, j + dj
+                    if ni >= rows or nj >= cols:
+                        continue
+                    if must_be_diagonal and ch != 'X':
+                        continue
+
+                    nr = (r + 1) % 3
+                    val = cur + grid[ni][nj]
+                    if val > dp[ni][nj][nr]:
+                        dp[ni][nj][nr] = val
+                        parent[ni][nj][nr] = (i, j, r, ch)
+
+    # Pick the best final state
+    best_val, best_r = NEG, 0
+    for r in range(3):
+        if dp[rows - 1][cols - 1][r] > best_val:
+            best_val = dp[rows - 1][cols - 1][r]
+            best_r = r
+
+    if best_val == NEG:          # no valid path (shouldn't happen for a normal grid)
+        return (0, "")
+
+    # Reconstruct the path
+    path = []
+    i, j, r = rows - 1, cols - 1, best_r
+    while parent[i][j][r] is not None:
+        pi, pj, pr, ch = parent[i][j][r]
+        path.append(ch)
+        i, j, r = pi, pj, pr
+    path.reverse()
+
+    return (best_val, "".join(path))
+
+
+if __name__ == "__main__":
+    g = [
+        [1, 2, 3, 4],
+        [5, 6, 7, 8],
+        [9, 10, 11, 12],
+        [13, 14, 15, 16],
+    ]
+    print(solve_grid(g))          # e.g. (73, "RRXDDX") style result
+    print(solve_grid([[7]]))      # (7, "")
+```
+
+=== EXTRACTED CODE ===
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """
+    Find the path from the top-left cell to the bottom-right cell of a grid that
+    maximizes the sum of the visited cells.
+
+    Moves:
+        R -> right   (row, col+1)
+        D -> down    (row+1, col)
+        X -> diagonal down-right (row+1, col+1)
+
+    Constraint:
+        The 3rd, 6th, 9th, ... move of the path MUST be diagonal ('X') whenever a
+        diagonal move is possible from the current position (i.e. not already in the
+        last row or the last column).  If a diagonal move is not possible on such a
+        turn, R or D may be used instead.
+
+    Returns:
+        (maximum_sum, path_string)
+    """
+    if not grid or not grid[0]:
+        return (0, "")
+
+    rows = len(grid)
+    cols = len(grid[0])
+    NEG = float("-inf")
+
+    # dp[i][j][r] = best sum reaching (i, j) having made r = (moves so far) % 3 moves
+    dp = [[[NEG] * 3 for _ in range(cols)] for _ in range(rows)]
+    dp[0][0][0] = grid[0][0]
+
+    # parent[i][j][r] = (prev_i, prev_j, prev_r, move_char)
+    parent = [[[None] * 3 for _ in range(cols)] for _ in range(rows)]
+
+    moves = (('R', 0, 1), ('D', 1, 0), ('X', 1, 1))
+
+    for i in range(rows):
+        for j in range(cols):
+            for r in range(3):
+                cur = dp[i][j][r]
+                if cur == NEG:
+                    continue
+
+                # If r == 2 the next move is the 3rd/6th/9th... move -> must be diagonal
+                must_be_diagonal = (r == 2)
+
+                for ch, di, dj in moves:
+                    ni, nj = i + di, j + dj
+                    if ni >= rows or nj >= cols:
+                        continue
+                    if must_be_diagonal and ch != 'X':
+                        continue
+
+                    nr = (r + 1) % 3
+                    val = cur + grid[ni][nj]
+                    if val > dp[ni][nj][nr]:
+                        dp[ni][nj][nr] = val
+                        parent[ni][nj][nr] = (i, j, r, ch)
+
+    # Pick the best final state
+    best_val, best_r = NEG, 0
+    for r in range(3):
+        if dp[rows - 1][cols - 1][r] > best_val:
+            best_val = dp[rows - 1][cols - 1][r]
+            best_r = r
+
+    if best_val == NEG:          # no valid path (shouldn't happen for a normal grid)
+        return (0, "")
+
+    # Reconstruct the path
+    path = []
+    i, j, r = rows - 1, cols - 1, best_r
+    while parent[i][j][r] is not None:
+        pi, pj, pr, ch = parent[i][j][r]
+        path.append(ch)
+        i, j, r = pi, pj, pr
+    path.reverse()
+
+    return (best_val, "".join(path))
+
+
+if __name__ == "__main__":
+    g = [
+        [1, 2, 3, 4],
+        [5, 6, 7, 8],
+        [9, 10, 11, 12],
+        [13, 14, 15, 16],
+    ]
+    print(solve_grid(g))          # e.g. (73, "RRXDDX") style result
+    print(solve_grid([[7]]))      # (7, "")
