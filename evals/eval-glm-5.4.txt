@@ -1,0 +1,209 @@
+Model: glm-5.4
+Provider: qwen
+Evaluated: 2026-12-04T10:51:07.593879+00:00
+
+=== TIMING ===
+Response time: 223.69s
+
+=== CODE EXTRACTION ===
+Method: markdown_python
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+```python
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """
+    Find the maximum-sum path from the top-left to the bottom-right of an
+    N x N grid.
+
+    Moves: 'R' = right, 'D' = down, 'X' = diagonal down-right.
+    Every 3rd move (move #3, 6, 9, ...) MUST be 'X' whenever the diagonal
+    stays inside the grid; if not possible, 'R' or 'D' may be used instead.
+
+    The returned sum includes the starting cell.
+    Among equally optimal paths, the lexicographically smallest path
+    string is returned ('D' < 'R' < 'X').
+
+    Returns (max_sum, path_string), e.g. (73, "RRXDDX").
+    """
+    n = len(grid)
+    if n == 0 or any(len(row) != n for row in grid):
+        raise ValueError("grid must be a non-empty square N x N list of lists")
+
+    NEG = float("-inf")
+    # dp[r][c][k] = best sum obtainable from cells visited *after* (r, c),
+    # given that the number of moves made so far is congruent to k (mod 3).
+    # The next move is a forced diagonal exactly when k == 2.
+    dp = [[[NEG] * 3 for _ in range(n)] for _ in range(n)]
+    for k in range(3):
+        dp[n - 1][n - 1][k] = 0  # goal reached: nothing more to collect
+
+    # Process cells in order of decreasing (r + c): every successor of a
+    # cell has a strictly larger (r + c), so its dp value is already final.
+    cells = sorted(((r, c) for r in range(n) for c in range(n)),
+                   key=lambda rc: rc[0] + rc[1], reverse=True)
+
+    for r, c in cells:
+        if r == n - 1 and c == n - 1:
+            continue
+        can_x = r + 1 < n and c + 1 < n
+        for k in range(3):
+            if k == 2 and can_x:
+                # Move #3, 6, 9, ...: diagonal is mandatory.
+                moves = [(r + 1, c + 1)]
+            else:
+                moves = []
+                if r + 1 < n:
+                    moves.append((r + 1, c))       # D
+                if c + 1 < n:
+                    moves.append((r, c + 1))       # R
+                if can_x:
+                    moves.append((r + 1, c + 1))   # X
+            dp[r][c][k] = max(grid[nr][nc] + dp[nr][nc][(k + 1) % 3]
+                              for nr, nc in moves)
+
+    max_sum = grid[0][0] + dp[0][0][0]
+
+    # ---- Reconstruct the (lexicographically smallest) optimal path ----
+    path = []
+    r = c = k = 0
+    while not (r == n - 1 and c == n - 1):
+        can_x = r + 1 < n and c + 1 < n
+        if k == 2 and can_x:
+            candidates = [('X', r + 1, c + 1)]
+        else:
+            # 'D' < 'R' < 'X' => deterministic tie-breaking
+            candidates = []
+            if r + 1 < n:
+                candidates.append(('D', r + 1, c))
+            if c + 1 < n:
+                candidates.append(('R', r, c + 1))
+            if can_x:
+                candidates.append(('X', r + 1, c + 1))
+        for ch, nr, nc in candidates:
+            if grid[nr][nc] + dp[nr][nc][(k + 1) % 3] == dp[r][c][k]:
+                path.append(ch)
+                r, c, k = nr, nc, (k + 1) % 3
+                break
+
+    return max_sum, "".join(path)
+
+
+if __name__ == "__main__":
+    g1 = [[1, 2, 3],
+          [4, 5, 6],
+          [7, 8, 9]]
+    print(solve_grid(g1))   # (29, 'DDRR')  -- move 3 at (2,0): diagonal impossible, R allowed
+
+    g2 = [[10, 2, 8, 1],
+          [3, 12, 4, 9],
+          [7, 6, 15, 3],
+          [2, 11, 5, 14]]
+    print(solve_grid(g2))   # (59, 'DRXDR') -- move 3 forced diagonal: 10+3+12+15+5+14 = 59
+```
+
+**How it works**
+
+- **State:** `dp[r][c][k]` is the maximum sum collectible *after* cell `(r, c)`, where `k` is the number of moves made so far (mod 3). We only need `k` mod 3 because the rule depends solely on whether the *next* move number is a multiple of 3 (i.e., `k == 2`).
+- **Forced diagonal:** when `k == 2` and `(r+1, c+1)` is inside the grid, the only legal move is `X`; otherwise `R`/`D` are permitted (a non-terminal cell always has at least one legal move).
+- **Order:** every move strictly increases `r + c`, so processing cells by decreasing `r + c` guarantees all successor values are final — no recursion needed.
+- **Reconstruction:** walk forward from `(0, 0)`, always taking a move whose value matches the DP optimum; ties are broken by character order `D < R < X`, yielding a deterministic, lexicographically smallest optimal path.
+
+**Complexity:** `O(N²)` states × `O(1)` work each → `O(N²)` time and space, plus `O(N)` for path reconstruction.
+
+=== EXTRACTED CODE ===
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """
+    Find the maximum-sum path from the top-left to the bottom-right of an
+    N x N grid.
+
+    Moves: 'R' = right, 'D' = down, 'X' = diagonal down-right.
+    Every 3rd move (move #3, 6, 9, ...) MUST be 'X' whenever the diagonal
+    stays inside the grid; if not possible, 'R' or 'D' may be used instead.
+
+    The returned sum includes the starting cell.
+    Among equally optimal paths, the lexicographically smallest path
+    string is returned ('D' < 'R' < 'X').
+
+    Returns (max_sum, path_string), e.g. (73, "RRXDDX").
+    """
+    n = len(grid)
+    if n == 0 or any(len(row) != n for row in grid):
+        raise ValueError("grid must be a non-empty square N x N list of lists")
+
+    NEG = float("-inf")
+    # dp[r][c][k] = best sum obtainable from cells visited *after* (r, c),
+    # given that the number of moves made so far is congruent to k (mod 3).
+    # The next move is a forced diagonal exactly when k == 2.
+    dp = [[[NEG] * 3 for _ in range(n)] for _ in range(n)]
+    for k in range(3):
+        dp[n - 1][n - 1][k] = 0  # goal reached: nothing more to collect
+
+    # Process cells in order of decreasing (r + c): every successor of a
+    # cell has a strictly larger (r + c), so its dp value is already final.
+    cells = sorted(((r, c) for r in range(n) for c in range(n)),
+                   key=lambda rc: rc[0] + rc[1], reverse=True)
+
+    for r, c in cells:
+        if r == n - 1 and c == n - 1:
+            continue
+        can_x = r + 1 < n and c + 1 < n
+        for k in range(3):
+            if k == 2 and can_x:
+                # Move #3, 6, 9, ...: diagonal is mandatory.
+                moves = [(r + 1, c + 1)]
+            else:
+                moves = []
+                if r + 1 < n:
+                    moves.append((r + 1, c))       # D
+                if c + 1 < n:
+                    moves.append((r, c + 1))       # R
+                if can_x:
+                    moves.append((r + 1, c + 1))   # X
+            dp[r][c][k] = max(grid[nr][nc] + dp[nr][nc][(k + 1) % 3]
+                              for nr, nc in moves)
+
+    max_sum = grid[0][0] + dp[0][0][0]
+
+    # ---- Reconstruct the (lexicographically smallest) optimal path ----
+    path = []
+    r = c = k = 0
+    while not (r == n - 1 and c == n - 1):
+        can_x = r + 1 < n and c + 1 < n
+        if k == 2 and can_x:
+            candidates = [('X', r + 1, c + 1)]
+        else:
+            # 'D' < 'R' < 'X' => deterministic tie-breaking
+            candidates = []
+            if r + 1 < n:
+                candidates.append(('D', r + 1, c))
+            if c + 1 < n:
+                candidates.append(('R', r, c + 1))
+            if can_x:
+                candidates.append(('X', r + 1, c + 1))
+        for ch, nr, nc in candidates:
+            if grid[nr][nc] + dp[nr][nc][(k + 1) % 3] == dp[r][c][k]:
+                path.append(ch)
+                r, c, k = nr, nc, (k + 1) % 3
+                break
+
+    return max_sum, "".join(path)
+
+
+if __name__ == "__main__":
+    g1 = [[1, 2, 3],
+          [4, 5, 6],
+          [7, 8, 9]]
+    print(solve_grid(g1))   # (29, 'DDRR')  -- move 3 at (2,0): diagonal impossible, R allowed
+
+    g2 = [[10, 2, 8, 1],
+          [3, 12, 4, 9],
+          [7, 6, 15, 3],
+          [2, 11, 5, 14]]
+    print(solve_grid(g2))   # (59, 'DRXDR') -- move 3 forced diagonal: 10+3+12+15+5+14 = 59
