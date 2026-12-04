@@ -1,7 +1,7 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-04 10:52:23
+Last updated: 2026-12-04 10:54:42
 
 ## Updates This Week (2026-11-28 to 2026-12-04)
 
@@ -30,6 +30,7 @@ Last updated: 2026-12-04 10:52:23
 **Added**
 
 - glm-5.4 (added: 2026-12-04)
+- qwen4-35b-a3b (added: 2026-12-04)
 - decision-model (added: 2026-12-01)
 
 ### NVIDIA
@@ -62,7 +63,7 @@ Model counts shown as: **Available/Deleted**
 
 **Kimi**: 6/14
 
-**Qwen**: 106/113
+**Qwen**: 107/113
 
 **Meta**: 10/1
 
@@ -727,6 +728,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- qwen4-35b-a3b (added: 2026-12-04)
 - glm-5.4 (added: 2026-12-04)
 - decision-model (added: 2026-12-01)
 - mindlab/macaron-v1.1-venti-pro (added: 2026-11-20)
