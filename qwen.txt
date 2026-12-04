@@ -11,6 +11,7 @@ glm-5.2
 glm-5.2-fast-preview
 glm-5.3
 glm-5.3-prime
+glm-5.4
 kimi-k2.7-code
 kimi-k3
 kimi-k3.1-pro
