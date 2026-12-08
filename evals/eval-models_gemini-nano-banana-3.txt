@@ -1,0 +1,166 @@
+Model: models/gemini-nano-banana-3
+Provider: gemini
+Evaluated: 2026-12-08T16:00:08.740384+00:00
+
+=== TIMING ===
+Response time: 4.09s
+
+=== CODE EXTRACTION ===
+Method: markdown_python
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+```python
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    N = len(grid)
+    if N == 0:
+        return (0, "")
+    
+    # DP table: dp[(r, c, move_count)] = (max_sum, path_string)
+    # Since max path length is roughly 2*N, move_count ranges from 0 up to ~2*N.
+    # States: dp[r][c][m]
+    # For a fixed (r, c), only certain move counts m are reachable, but we can use a dict or list.
+    # Let's use a 3D array or dictionary of dictionaries.
+    # dp[r][c] will be a dict: move_count -> (max_sum, path_string)
+    dp = [[{} for _ in range(N)] for _ in range(N)]
+    dp[0][0][0] = (grid[0][0], "")
+
+    # Iterate through grid coordinates in topological order (by sum r + c)
+    for s in range(2 * N - 1):
+        for r in range(max(0, s - N + 1), min(N, s + 1)):
+            c = s - r
+            curr_states = dp[r][c]
+            if not curr_states:
+                continue
+            
+            for m, (curr_sum, path) in curr_states.items():
+                next_m = m + 1
+                is_req_diag = (next_m % 3 == 0)
+                
+                # Check possible moves:
+                # Diagonal: down-right to (r+1, c+1)
+                can_diag = (r + 1 < N and c + 1 < N)
+                # Right: (r, c+1)
+                can_right = (c + 1 < N)
+                # Down: (r+1, c)
+                can_down = (r + 1 < N)
+                
+                if is_req_diag and can_diag:
+                    # MUST take diagonal
+                    nr, nc = r + 1, c + 1
+                    val = curr_sum + grid[nr][nc]
+                    new_path = path + "X"
+                    if next_m not in dp[nr][nc] or val > dp[nr][nc][next_m][0]:
+                        dp[nr][nc][next_m] = (val, new_path)
+                else:
+                    # Either not a required diagonal move, or required but diagonal is impossible.
+                    # If not required, we can take R, D, or X.
+                    # If required but cannot take X, we can take R or D.
+                    moves = []
+                    if can_right:
+                        moves.append((r, c + 1, "R"))
+                    if can_down:
+                        moves.append((r + 1, c, "D"))
+                    if not is_req_diag and can_diag:
+                        moves.append((r + 1, c + 1, "X"))
+                    
+                    for nr, nc, step in moves:
+                        val = curr_sum + grid[nr][nc]
+                        new_path = path + step
+                        if next_m not in dp[nr][nc] or val > dp[nr][nc][next_m][0]:
+                            dp[nr][nc][next_m] = (val, new_path)
+
+    # Collect answers at (N-1, N-1)
+    end_states = dp[N - 1][N - 1]
+    if not end_states:
+        return (0, "")
+    
+    best_sum = -float('inf')
+    best_path = ""
+    for val, path in end_states.values():
+        if val > best_sum:
+            best_sum = val
+            best_path = path
+            
+    return (best_sum, best_path)
+```
+
+=== EXTRACTED CODE ===
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    N = len(grid)
+    if N == 0:
+        return (0, "")
+    
+    # DP table: dp[(r, c, move_count)] = (max_sum, path_string)
+    # Since max path length is roughly 2*N, move_count ranges from 0 up to ~2*N.
+    # States: dp[r][c][m]
+    # For a fixed (r, c), only certain move counts m are reachable, but we can use a dict or list.
+    # Let's use a 3D array or dictionary of dictionaries.
+    # dp[r][c] will be a dict: move_count -> (max_sum, path_string)
+    dp = [[{} for _ in range(N)] for _ in range(N)]
+    dp[0][0][0] = (grid[0][0], "")
+
+    # Iterate through grid coordinates in topological order (by sum r + c)
+    for s in range(2 * N - 1):
+        for r in range(max(0, s - N + 1), min(N, s + 1)):
+            c = s - r
+            curr_states = dp[r][c]
+            if not curr_states:
+                continue
+            
+            for m, (curr_sum, path) in curr_states.items():
+                next_m = m + 1
+                is_req_diag = (next_m % 3 == 0)
+                
+                # Check possible moves:
+                # Diagonal: down-right to (r+1, c+1)
+                can_diag = (r + 1 < N and c + 1 < N)
+                # Right: (r, c+1)
+                can_right = (c + 1 < N)
+                # Down: (r+1, c)
+                can_down = (r + 1 < N)
+                
+                if is_req_diag and can_diag:
+                    # MUST take diagonal
+                    nr, nc = r + 1, c + 1
+                    val = curr_sum + grid[nr][nc]
+                    new_path = path + "X"
+                    if next_m not in dp[nr][nc] or val > dp[nr][nc][next_m][0]:
+                        dp[nr][nc][next_m] = (val, new_path)
+                else:
+                    # Either not a required diagonal move, or required but diagonal is impossible.
+                    # If not required, we can take R, D, or X.
+                    # If required but cannot take X, we can take R or D.
+                    moves = []
+                    if can_right:
+                        moves.append((r, c + 1, "R"))
+                    if can_down:
+                        moves.append((r + 1, c, "D"))
+                    if not is_req_diag and can_diag:
+                        moves.append((r + 1, c + 1, "X"))
+                    
+                    for nr, nc, step in moves:
+                        val = curr_sum + grid[nr][nc]
+                        new_path = path + step
+                        if next_m not in dp[nr][nc] or val > dp[nr][nc][next_m][0]:
+                            dp[nr][nc][next_m] = (val, new_path)
+
+    # Collect answers at (N-1, N-1)
+    end_states = dp[N - 1][N - 1]
+    if not end_states:
+        return (0, "")
+    
+    best_sum = -float('inf')
+    best_path = ""
+    for val, path in end_states.values():
+        if val > best_sum:
+            best_sum = val
+            best_path = path
+            
+    return (best_sum, best_path)
