@@ -1,7 +1,7 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-08 09:55:24
+Last updated: 2026-12-08 15:51:42
 
 ## Updates This Week (2026-12-02 to 2026-12-08)
 
@@ -18,6 +18,12 @@ Last updated: 2026-12-08 09:55:24
 - decision-model-preview (added: 2026-12-08)
 - glm-5.4 (added: 2026-12-04)
 - qwen4-35b-a3b (added: 2026-12-04)
+
+### Meta
+
+**Added**
+
+- muse-ember-1.1 (added: 2026-12-08)
 
 ### Z.AI
 
@@ -45,7 +51,7 @@ Model counts shown as: **Available/Deleted**
 
 **Qwen**: 108/113
 
-**Meta**: 10/1
+**Meta**: 11/1
 
 **NVIDIA**: 6/1
 
@@ -937,6 +943,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- muse-ember-1.1 (added: 2026-12-08)
 - muse-ember-1.0 (added: 2026-11-09)
 - muse-wonder-1.0 (added: 2026-10-12)
 - sam-3.1 (added: 2026-09-18)
