@@ -1,9 +1,19 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-08 15:51:42
+Last updated: 2026-12-08 16:00:31
 
 ## Updates This Week (2026-12-02 to 2026-12-08)
+
+### Gemini
+
+**Added**
+
+- models/gemini-nano-banana-3 (added: 2026-12-08)
+
+**Deleted**
+
+- models/gemini-embedding-001 (deleted: 2026-12-08)
 
 ### Mistral
 
@@ -39,7 +49,7 @@ Model counts shown as: **Available/Deleted**
 
 **Anthropic**: 14/14
 
-**Gemini**: 50/117
+**Gemini**: 50/118
 
 **Grok**: 12/23
 
@@ -315,6 +325,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- models/gemini-nano-banana-3 (added: 2026-12-08)
 - models/gemini-4-neon (added: 2026-11-18)
 - models/gemini-4-hydrogen (added: 2026-11-12)
 - models/gemini-4-carbon (added: 2026-11-10)
@@ -360,7 +371,6 @@ Model counts shown as: **Available/Deleted**
 - models/gemini-flash-lite-latest (added: 2025-09-25)
 - models/gemini-flash-latest (added: 2025-09-25)
 - models/gemini-2.5-flash-lite (added: 2025-07-22)
-- models/gemini-embedding-001 (added: 2025-07-14)
 - models/gemini-2.5-pro (added: 2025-06-17)
 - models/gemini-2.5-flash (added: 2025-06-17)
 - models/gemini-2.5-pro-preview-tts (added: 2025-05-21)
@@ -368,6 +378,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Deleted Models
 
+- models/gemini-embedding-001 (deleted: 2026-12-08)
 - models/deep-research-pro-preview-12-2025 (deleted: 2026-11-20)
 - models/gemini-embedding-2-preview (deleted: 2026-11-12)
 - models/gemini-embedding-2 (deleted: 2026-11-10)
