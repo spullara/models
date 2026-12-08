@@ -33,10 +33,10 @@ models/gemini-4-argon
 models/gemini-4-carbon
 models/gemini-4-hydrogen
 models/gemini-4-neon
-models/gemini-embedding-001
 models/gemini-flash-latest
 models/gemini-flash-lite-latest
 models/gemini-nano-banana-2.1
+models/gemini-nano-banana-3
 models/gemini-omni-1.1-flash
 models/gemini-omni-1.2-flash
 models/gemini-omni-flash-preview
