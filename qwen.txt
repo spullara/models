@@ -1,6 +1,7 @@
 ZHIPU/GLM-5.3
 ccai-pro
 decision-model
+decision-model-preview
 deepseek-v4-flash-0731
 deepseek-v4-pro
 deepseek-v4-pro-0813
