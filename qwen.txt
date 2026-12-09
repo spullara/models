@@ -15,7 +15,6 @@ glm-5.3-prime
 glm-5.4
 kimi-k2.7-code
 kimi-k3
-kimi-k3.1-pro
 kimi/kimi-k3
 mindlab/macaron-v1.1-venti-pro
 qwen-audio-3.0-asr-flash
