@@ -1,9 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-08 16:00:31
+Last updated: 2026-12-09 02:50:24
 
-## Updates This Week (2026-12-02 to 2026-12-08)
+## Updates This Week (2026-12-03 to 2026-12-09)
 
 ### Gemini
 
@@ -15,12 +15,6 @@ Last updated: 2026-12-08 16:00:31
 
 - models/gemini-embedding-001 (deleted: 2026-12-08)
 
-### Mistral
-
-**Deleted**
-
-- zai-glm-5-4 (deleted: 2026-12-02)
-
 ### Qwen
 
 **Added**
@@ -29,17 +23,15 @@ Last updated: 2026-12-08 16:00:31
 - glm-5.4 (added: 2026-12-04)
 - qwen4-35b-a3b (added: 2026-12-04)
 
+**Deleted**
+
+- kimi-k3.1-pro (deleted: 2026-12-09)
+
 ### Meta
 
 **Added**
 
 - muse-ember-1.1 (added: 2026-12-08)
-
-### Z.AI
-
-**Added**
-
-- z-ai/glm-5.4 (added: 2026-12-02)
 
 ## Summary
 
@@ -59,7 +51,7 @@ Model counts shown as: **Available/Deleted**
 
 **Kimi**: 6/14
 
-**Qwen**: 108/113
+**Qwen**: 107/114
 
 **Meta**: 11/1
 
@@ -731,7 +723,6 @@ Model counts shown as: **Available/Deleted**
 - decision-model (added: 2026-12-01)
 - mindlab/macaron-v1.1-venti-pro (added: 2026-11-20)
 - qwen4-max (added: 2026-11-18)
-- kimi-k3.1-pro (added: 2026-11-13)
 - qwen-audio-3.1-realtime-flash (added: 2026-10-27)
 - deepseek-v4.1-flash-1017 (added: 2026-10-17)
 - qwen3.8-omni-flash-realtime (added: 2026-09-21)
@@ -836,6 +827,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Deleted Models
 
+- kimi-k3.1-pro (deleted: 2026-12-09)
 - pre-mock_ptu_auth_v2_workspace_disabled (deleted: 2026-11-09)
 - pre-mock_ptu_auth_v2_unassociated (deleted: 2026-11-09)
 - pre-mock_ptu_auth_v2_quota_only_free (deleted: 2026-11-09)
