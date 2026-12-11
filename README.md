@@ -1,9 +1,26 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-10 16:00:33
+Last updated: 2026-12-11 17:10:26
 
-## Updates This Week (2026-12-04 to 2026-12-10)
+## Updates This Week (2026-12-05 to 2026-12-11)
+
+### OpenAI
+
+**Deleted**
+
+- gpt-5 (deleted: 2026-12-11)
+- gpt-5-2025-08-07 (deleted: 2026-12-11)
+- gpt-5-mini (deleted: 2026-12-11)
+- gpt-5-mini-2025-08-07 (deleted: 2026-12-11)
+- gpt-5-nano (deleted: 2026-12-11)
+- gpt-5-nano-2025-08-07 (deleted: 2026-12-11)
+- gpt-5-pro (deleted: 2026-12-11)
+- gpt-5-pro-2025-10-06 (deleted: 2026-12-11)
+- o3 (deleted: 2026-12-11)
+- o3-2025-04-16 (deleted: 2026-12-11)
+- o3-pro (deleted: 2026-12-11)
+- o3-pro-2025-06-10 (deleted: 2026-12-11)
 
 ### Gemini
 
@@ -22,8 +39,6 @@ Last updated: 2026-12-10 16:00:33
 **Added**
 
 - decision-model-preview (added: 2026-12-08)
-- glm-5.4 (added: 2026-12-04)
-- qwen4-35b-a3b (added: 2026-12-04)
 
 **Deleted**
 
@@ -39,7 +54,7 @@ Last updated: 2026-12-10 16:00:33
 
 Model counts shown as: **Available/Deleted**
 
-**OpenAI**: 102/107
+**OpenAI**: 90/119
 
 **Anthropic**: 14/14
 
@@ -130,22 +145,10 @@ Model counts shown as: **Available/Deleted**
 - gpt-5-search-api (added: 2025-10-14)
 - gpt-realtime-mini (added: 2025-10-06)
 - gpt-audio-mini (added: 2025-10-06)
-- gpt-5-pro-2025-10-06 (added: 2025-10-06)
-- gpt-5-pro (added: 2025-10-06)
 - gpt-realtime-2025-08-28 (added: 2025-08-28)
 - gpt-realtime (added: 2025-08-28)
 - gpt-audio-2025-08-28 (added: 2025-08-28)
 - gpt-audio (added: 2025-08-28)
-- gpt-5-nano-2025-08-07 (added: 2025-08-07)
-- gpt-5-nano (added: 2025-08-07)
-- gpt-5-mini-2025-08-07 (added: 2025-08-07)
-- gpt-5-mini (added: 2025-08-07)
-- gpt-5-2025-08-07 (added: 2025-08-07)
-- gpt-5 (added: 2025-08-07)
-- o3-pro-2025-06-10 (added: 2025-06-10)
-- o3-pro (added: 2025-06-10)
-- o3-2025-04-16 (added: 2025-04-16)
-- o3 (added: 2025-04-16)
 - gpt-4.1-mini-2025-04-14 (added: 2025-04-14)
 - gpt-4.1-mini (added: 2025-04-14)
 - gpt-4.1-2025-04-14 (added: 2025-04-14)
@@ -171,6 +174,18 @@ Model counts shown as: **Available/Deleted**
 
 ### Deleted Models
 
+- o3-pro-2025-06-10 (deleted: 2026-12-11)
+- o3-pro (deleted: 2026-12-11)
+- o3-2025-04-16 (deleted: 2026-12-11)
+- o3 (deleted: 2026-12-11)
+- gpt-5-pro-2025-10-06 (deleted: 2026-12-11)
+- gpt-5-pro (deleted: 2026-12-11)
+- gpt-5-nano-2025-08-07 (deleted: 2026-12-11)
+- gpt-5-nano (deleted: 2026-12-11)
+- gpt-5-mini-2025-08-07 (deleted: 2026-12-11)
+- gpt-5-mini (deleted: 2026-12-11)
+- gpt-5-2025-08-07 (deleted: 2026-12-11)
+- gpt-5 (deleted: 2026-12-11)
 - gpt-image-1.5 (deleted: 2026-12-01)
 - gpt-image-1-mini (deleted: 2026-12-01)
 - chatgpt-image-latest (deleted: 2026-12-01)
