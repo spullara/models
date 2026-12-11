@@ -1,0 +1,182 @@
+Model: gpt-6.3-astra-healthcare
+Provider: openai_responses
+Evaluated: 2026-12-11T20:00:08.036211+00:00
+
+=== TIMING ===
+Response time: 10.35s
+
+=== CODE EXTRACTION ===
+Method: markdown_python
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+```python
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    if not grid or any(len(row) != len(grid) for row in grid):
+        raise ValueError("Grid must be a non-empty N×N matrix.")
+
+    n = len(grid)
+
+    # dp[r][c][k] is the maximum sum from (r, c) to the destination,
+    # where k is the number of moves already made modulo 3.
+    dp = [[[0] * 3 for _ in range(n)] for _ in range(n)]
+
+    # Store the optimal next move for path reconstruction.
+    choice = [[[""] * 3 for _ in range(n)] for _ in range(n)]
+
+    moves = (
+        ("R", 0, 1),
+        ("D", 1, 0),
+        ("X", 1, 1),
+    )
+
+    # Fill the DP table from bottom-right to top-left.
+    for r in range(n - 1, -1, -1):
+        for c in range(n - 1, -1, -1):
+            # Base case: destination cell.
+            if r == n - 1 and c == n - 1:
+                for k in range(3):
+                    dp[r][c][k] = grid[r][c]
+                continue
+
+            for k in range(3):
+                next_k = (k + 1) % 3
+
+                # Every third move must be diagonal if possible.
+                if k == 2 and r + 1 < n and c + 1 < n:
+                    dp[r][c][k] = grid[r][c] + dp[r + 1][c + 1][next_k]
+                    choice[r][c][k] = "X"
+                    continue
+
+                # Otherwise, consider all valid moves.
+                best_sum = None
+                best_move = ""
+
+                for move, dr, dc in moves:
+                    nr, nc = r + dr, c + dc
+
+                    if nr < n and nc < n:
+                        candidate = grid[r][c] + dp[nr][nc][next_k]
+
+                        if best_sum is None or candidate > best_sum:
+                            best_sum = candidate
+                            best_move = move
+
+                dp[r][c][k] = best_sum
+                choice[r][c][k] = best_move
+
+    # Reconstruct the optimal path.
+    path = []
+    r, c, k = 0, 0, 0
+
+    while r != n - 1 or c != n - 1:
+        move = choice[r][c][k]
+        path.append(move)
+
+        if move == "R":
+            c += 1
+        elif move == "D":
+            r += 1
+        else:  # Diagonal move ("X")
+            r += 1
+            c += 1
+
+        k = (k + 1) % 3
+
+    return dp[0][0][0], "".join(path)
+
+
+# Time complexity: O(N²)
+# Space complexity: O(N²)
+# Supports negative values and single-cell grids.
+# Ties are resolved by preferring R, then D, then X,
+# unless a diagonal move is mandatory.
+```
+
+=== EXTRACTED CODE ===
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    if not grid or any(len(row) != len(grid) for row in grid):
+        raise ValueError("Grid must be a non-empty N×N matrix.")
+
+    n = len(grid)
+
+    # dp[r][c][k] is the maximum sum from (r, c) to the destination,
+    # where k is the number of moves already made modulo 3.
+    dp = [[[0] * 3 for _ in range(n)] for _ in range(n)]
+
+    # Store the optimal next move for path reconstruction.
+    choice = [[[""] * 3 for _ in range(n)] for _ in range(n)]
+
+    moves = (
+        ("R", 0, 1),
+        ("D", 1, 0),
+        ("X", 1, 1),
+    )
+
+    # Fill the DP table from bottom-right to top-left.
+    for r in range(n - 1, -1, -1):
+        for c in range(n - 1, -1, -1):
+            # Base case: destination cell.
+            if r == n - 1 and c == n - 1:
+                for k in range(3):
+                    dp[r][c][k] = grid[r][c]
+                continue
+
+            for k in range(3):
+                next_k = (k + 1) % 3
+
+                # Every third move must be diagonal if possible.
+                if k == 2 and r + 1 < n and c + 1 < n:
+                    dp[r][c][k] = grid[r][c] + dp[r + 1][c + 1][next_k]
+                    choice[r][c][k] = "X"
+                    continue
+
+                # Otherwise, consider all valid moves.
+                best_sum = None
+                best_move = ""
+
+                for move, dr, dc in moves:
+                    nr, nc = r + dr, c + dc
+
+                    if nr < n and nc < n:
+                        candidate = grid[r][c] + dp[nr][nc][next_k]
+
+                        if best_sum is None or candidate > best_sum:
+                            best_sum = candidate
+                            best_move = move
+
+                dp[r][c][k] = best_sum
+                choice[r][c][k] = best_move
+
+    # Reconstruct the optimal path.
+    path = []
+    r, c, k = 0, 0, 0
+
+    while r != n - 1 or c != n - 1:
+        move = choice[r][c][k]
+        path.append(move)
+
+        if move == "R":
+            c += 1
+        elif move == "D":
+            r += 1
+        else:  # Diagonal move ("X")
+            r += 1
+            c += 1
+
+        k = (k + 1) % 3
+
+    return dp[0][0][0], "".join(path)
+
+
+# Time complexity: O(N²)
+# Space complexity: O(N²)
+# Supports negative values and single-cell grids.
+# Ties are resolved by preferring R, then D, then X,
+# unless a diagonal move is mandatory.
