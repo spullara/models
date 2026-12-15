@@ -1,7 +1,6 @@
 models/antigravity-preview-05-2026
 models/antigravity-preview-09-2026
 models/antigravity-preview-latest
-models/deep-research-max-preview-04-2026
 models/gemini-2.5-computer-use-preview-10-2025
 models/gemini-2.5-flash
 models/gemini-2.5-flash-image
@@ -47,4 +46,5 @@ models/gemma-4-31b-it
 models/lyria-3-clip-preview
 models/lyria-3-pro-preview
 models/lyria-3.5
+models/lyria-4
 models/nano-banana-pro-preview
