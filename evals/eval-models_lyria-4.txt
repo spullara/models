@@ -1,0 +1,130 @@
+Model: models/lyria-4
+Provider: gemini
+Evaluated: 2026-12-15T17:00:08.254467+00:00
+
+=== TIMING ===
+Response time: 27.24s
+
+=== CODE EXTRACTION ===
+Method: direct
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+# Since steps move strictly down/right, it's a DAG.
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """Find the path maximizing the sum from (0, 0) to (N-1, N-1) under move constraints."""
+    n = len(grid)
+    if n == 0 or len(grid[0]) == 0:
+        return 0, ""
+
+    memo = {}
+
+    def get_best(r: int, c: int, step: int) -> tuple[int, str]:
+        if r == n - 1 and c == n - 1:
+            return grid[r][c], ""
+
+        state = (r, c, step % 3)
+        if state in memo:
+            return memo[state]
+
+        is_third_move = (step % 3 == 2)  # 0-indexed: move 0, 1, 2 (2 is the 3rd move)
+
+        can_diag = (r + 1 < n and c + 1 < n)
+        can_down = (r + 1 < n)
+        can_right = (c + 1 < n)
+
+        best_sum = -float("inf")
+        best_path = ""
+
+        moves = []
+        if is_third_move:
+            if can_diag:
+                moves = [("X", r + 1, c + 1)]
+            else:
+                if can_right:
+                    moves.append(("R", r, c + 1))
+                if can_down:
+                    moves.append(("D", r + 1, c))
+        else:
+            if can_right:
+                moves.append(("R", r, c + 1))
+            if can_down:
+                moves.append(("D", r + 1, c))
+            if can_diag:
+                moves.append(("X", r + 1, c + 1))
+
+        for move_char, nr, nc in moves:
+            sub_sum, sub_path = get_best(nr, nc, step + 1)
+            total_sum = grid[r][c] + sub_sum
+            if total_sum > best_sum:
+                best_sum = total_sum
+                best_path = move_char + sub_path
+
+        memo[state] = (best_sum, best_path)
+        return memo[state]
+
+    max_sum, path = get_best(0, 0, 0)
+    return max_sum, path
+
+=== EXTRACTED CODE ===
+# Since steps move strictly down/right, it's a DAG.
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """Find the path maximizing the sum from (0, 0) to (N-1, N-1) under move constraints."""
+    n = len(grid)
+    if n == 0 or len(grid[0]) == 0:
+        return 0, ""
+
+    memo = {}
+
+    def get_best(r: int, c: int, step: int) -> tuple[int, str]:
+        if r == n - 1 and c == n - 1:
+            return grid[r][c], ""
+
+        state = (r, c, step % 3)
+        if state in memo:
+            return memo[state]
+
+        is_third_move = (step % 3 == 2)  # 0-indexed: move 0, 1, 2 (2 is the 3rd move)
+
+        can_diag = (r + 1 < n and c + 1 < n)
+        can_down = (r + 1 < n)
+        can_right = (c + 1 < n)
+
+        best_sum = -float("inf")
+        best_path = ""
+
+        moves = []
+        if is_third_move:
+            if can_diag:
+                moves = [("X", r + 1, c + 1)]
+            else:
+                if can_right:
+                    moves.append(("R", r, c + 1))
+                if can_down:
+                    moves.append(("D", r + 1, c))
+        else:
+            if can_right:
+                moves.append(("R", r, c + 1))
+            if can_down:
+                moves.append(("D", r + 1, c))
+            if can_diag:
+                moves.append(("X", r + 1, c + 1))
+
+        for move_char, nr, nc in moves:
+            sub_sum, sub_path = get_best(nr, nc, step + 1)
+            total_sum = grid[r][c] + sub_sum
+            if total_sum > best_sum:
+                best_sum = total_sum
+                best_path = move_char + sub_path
+
+        memo[state] = (best_sum, best_path)
+        return memo[state]
+
+    max_sum, path = get_best(0, 0, 0)
+    return max_sum, path
