@@ -1,0 +1,26 @@
+Model: gpt-live-1.2
+Provider: openai_responses
+Evaluated: 2026-12-18T19:01:45.582649+00:00
+
+=== TIMING ===
+Response time: 0.55s
+
+=== CODE EXTRACTION ===
+Method: None
+Syntax valid: NO
+
+=== EXECUTION ===
+API Error: HTTP 404: {
+  "error": {
+    "message": "The model `gpt-live-1.2` does not exist or you do not have access to it.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "model_not_found"
+  }
+}
+
+=== RAW RESPONSE ===
+(no response)
+
+=== EXTRACTED CODE ===
+(no code extracted)
