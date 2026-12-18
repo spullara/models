@@ -1,9 +1,15 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-18 15:46:07
+Last updated: 2026-12-18 19:02:10
 
 ## Updates This Week (2026-12-12 to 2026-12-18)
+
+### OpenAI
+
+**Added**
+
+- gpt-live-1.2 (added: 2026-12-18)
 
 ### Gemini
 
@@ -46,7 +52,7 @@ Last updated: 2026-12-18 15:46:07
 
 Model counts shown as: **Available/Deleted**
 
-**OpenAI**: 94/119
+**OpenAI**: 95/119
 
 **Anthropic**: 14/14
 
@@ -73,6 +79,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- gpt-live-1.2 (added: 2026-12-18)
 - gpt-6.3-astra-healthcare (added: 2026-12-11)
 - gpt-6.3-astra (added: 2026-12-11)
 - gpt-6.1-terra-healthcare (added: 2026-12-11)
