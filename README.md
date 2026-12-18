@@ -1,42 +1,22 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-17 17:51:25
+Last updated: 2026-12-18 15:46:07
 
-## Updates This Week (2026-12-11 to 2026-12-17)
-
-### OpenAI
-
-**Added**
-
-- gpt-6-luna-healthcare (added: 2026-12-11)
-- gpt-6.1-terra-healthcare (added: 2026-12-11)
-- gpt-6.3-astra (added: 2026-12-11)
-- gpt-6.3-astra-healthcare (added: 2026-12-11)
-
-**Deleted**
-
-- gpt-5 (deleted: 2026-12-11)
-- gpt-5-2025-08-07 (deleted: 2026-12-11)
-- gpt-5-mini (deleted: 2026-12-11)
-- gpt-5-mini-2025-08-07 (deleted: 2026-12-11)
-- gpt-5-nano (deleted: 2026-12-11)
-- gpt-5-nano-2025-08-07 (deleted: 2026-12-11)
-- gpt-5-pro (deleted: 2026-12-11)
-- gpt-5-pro-2025-10-06 (deleted: 2026-12-11)
-- o3 (deleted: 2026-12-11)
-- o3-2025-04-16 (deleted: 2026-12-11)
-- o3-pro (deleted: 2026-12-11)
-- o3-pro-2025-06-10 (deleted: 2026-12-11)
+## Updates This Week (2026-12-12 to 2026-12-18)
 
 ### Gemini
 
 **Added**
 
+- models/gemini-4-helium (added: 2026-12-18)
+- models/gemini-helium (added: 2026-12-18)
 - models/lyria-4 (added: 2026-12-15)
 
 **Deleted**
 
+- models/antigravity-preview-09-2026 (deleted: 2026-12-18)
+- models/antigravity-preview-latest (deleted: 2026-12-18)
 - models/deep-research-max-preview-04-2026 (deleted: 2026-12-15)
 
 ### Qwen
@@ -70,7 +50,7 @@ Model counts shown as: **Available/Deleted**
 
 **Anthropic**: 14/14
 
-**Gemini**: 50/120
+**Gemini**: 50/122
 
 **Grok**: 12/23
 
@@ -350,6 +330,8 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- models/gemini-helium (added: 2026-12-18)
+- models/gemini-4-helium (added: 2026-12-18)
 - models/lyria-4 (added: 2026-12-15)
 - models/gemini-transcribe-1 (added: 2026-12-10)
 - models/gemini-nano-banana-3 (added: 2026-12-08)
@@ -361,8 +343,6 @@ Model counts shown as: **Available/Deleted**
 - models/gemini-nano-banana-2.1 (added: 2026-10-06)
 - models/gemini-3.8-flash-tts (added: 2026-09-22)
 - models/gemini-3.8-flash-lite-tts (added: 2026-09-22)
-- models/antigravity-preview-latest (added: 2026-09-21)
-- models/antigravity-preview-09-2026 (added: 2026-09-14)
 - models/lyria-3.5 (added: 2026-09-03)
 - models/gemini-3.8-flash (added: 2026-09-02)
 - models/gemini-omni-1.1-flash (added: 2026-08-27)
@@ -403,6 +383,8 @@ Model counts shown as: **Available/Deleted**
 
 ### Deleted Models
 
+- models/antigravity-preview-latest (deleted: 2026-12-18)
+- models/antigravity-preview-09-2026 (deleted: 2026-12-18)
 - models/deep-research-max-preview-04-2026 (deleted: 2026-12-15)
 - models/deep-research-preview-04-2026 (deleted: 2026-12-10)
 - models/gemini-embedding-001 (deleted: 2026-12-08)
