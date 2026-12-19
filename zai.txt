@@ -1,4 +1,3 @@
-z-ai/glm-4.5
 z-ai/glm-4.5-air
 z-ai/glm-4.5v
 z-ai/glm-4.6
