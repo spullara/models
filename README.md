@@ -1,9 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-18 19:02:10
+Last updated: 2026-12-19 01:17:33
 
-## Updates This Week (2026-12-12 to 2026-12-18)
+## Updates This Week (2026-12-13 to 2026-12-19)
 
 ### OpenAI
 
@@ -48,6 +48,12 @@ Last updated: 2026-12-18 19:02:10
 - muse-spark-1.2-contributor (deleted: 2026-12-16)
 - muse-spark-1.3-contributor (deleted: 2026-12-16)
 
+### Z.AI
+
+**Deleted**
+
+- z-ai/glm-4.5 (deleted: 2026-12-19)
+
 ## Summary
 
 Model counts shown as: **Available/Deleted**
@@ -72,7 +78,7 @@ Model counts shown as: **Available/Deleted**
 
 **NVIDIA**: 6/1
 
-**Z.AI**: 18/0
+**Z.AI**: 17/1
 
 
 ## OpenAI
@@ -1026,5 +1032,8 @@ Model counts shown as: **Available/Deleted**
 - z-ai/glm-4.6 (added: 2026-07-27)
 - z-ai/glm-4.5v (added: 2026-07-27)
 - z-ai/glm-4.5-air (added: 2026-07-27)
-- z-ai/glm-4.5 (added: 2026-07-27)
+
+### Deleted Models
+
+- z-ai/glm-4.5 (deleted: 2026-12-19)
 
