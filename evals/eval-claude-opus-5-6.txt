@@ -1,0 +1,145 @@
+Model: claude-opus-5-6
+Provider: anthropic
+Evaluated: 2026-12-21T19:24:07.111916+00:00
+
+=== TIMING ===
+Response time: 9.72s
+
+=== CODE EXTRACTION ===
+Method: markdown_python
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+The approach is a dynamic program over the state `(row, col, moves made so far mod 3)`. The move count matters because it determines whether the next move must be diagonal. I fill the table backward from the bottom-right corner, then rebuild the path from the stored choices.
+
+```python
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    if not grid or not grid[0]:
+        return 0, ""
+
+    rows, cols = len(grid), len(grid[0])
+    steps = {"R": (0, 1), "D": (1, 0), "X": (1, 1)}
+
+    # best[r][c][k]: max sum from (r, c) to the end, including grid[r][c],
+    # where k = (number of moves already made) % 3.
+    best = [[[0] * 3 for _ in range(cols)] for _ in range(rows)]
+    choice = [[[""] * 3 for _ in range(cols)] for _ in range(rows)]
+
+    for r in range(rows - 1, -1, -1):
+        for c in range(cols - 1, -1, -1):
+            can_right = c + 1 < cols
+            can_down = r + 1 < rows
+
+            for k in range(3):
+                if not can_right and not can_down:
+                    # Bottom-right corner: the path ends here
+                    best[r][c][k] = grid[r][c]
+                    continue
+
+                if can_right and can_down:
+                    # k == 2 means the next move is the 3rd, 6th, 9th, ...
+                    options = "X" if k == 2 else "RDX"
+                elif can_right:
+                    options = "R"
+                else:
+                    options = "D"
+
+                nk = (k + 1) % 3
+                best_val = None
+                best_move = ""
+                for move in options:
+                    dr, dc = steps[move]
+                    val = best[r + dr][c + dc][nk]
+                    if best_val is None or val > best_val:
+                        best_val = val
+                        best_move = move
+
+                best[r][c][k] = grid[r][c] + best_val
+                choice[r][c][k] = best_move
+
+    # Reconstruct the path
+    path = []
+    r = c = k = 0
+    while (r, c) != (rows - 1, cols - 1):
+        move = choice[r][c][k]
+        path.append(move)
+        dr, dc = steps[move]
+        r += dr
+        c += dc
+        k = (k + 1) % 3
+
+    return best[0][0][0], "".join(path)
+```
+
+**Assumptions and behavior**
+- The sum includes both the start and end cells.
+- Diagonal moves are allowed on any move, and mandatory on every 3rd move when they stay inside the grid.
+- Negative values are handled correctly.
+- If several paths tie for the maximum, the choice at each step prefers R, then D, then X.
+- An empty grid returns `(0, "")`, and a 1×1 grid returns its single value with an empty path.
+
+Time and space complexity are both O(N²).
+
+=== EXTRACTED CODE ===
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    if not grid or not grid[0]:
+        return 0, ""
+
+    rows, cols = len(grid), len(grid[0])
+    steps = {"R": (0, 1), "D": (1, 0), "X": (1, 1)}
+
+    # best[r][c][k]: max sum from (r, c) to the end, including grid[r][c],
+    # where k = (number of moves already made) % 3.
+    best = [[[0] * 3 for _ in range(cols)] for _ in range(rows)]
+    choice = [[[""] * 3 for _ in range(cols)] for _ in range(rows)]
+
+    for r in range(rows - 1, -1, -1):
+        for c in range(cols - 1, -1, -1):
+            can_right = c + 1 < cols
+            can_down = r + 1 < rows
+
+            for k in range(3):
+                if not can_right and not can_down:
+                    # Bottom-right corner: the path ends here
+                    best[r][c][k] = grid[r][c]
+                    continue
+
+                if can_right and can_down:
+                    # k == 2 means the next move is the 3rd, 6th, 9th, ...
+                    options = "X" if k == 2 else "RDX"
+                elif can_right:
+                    options = "R"
+                else:
+                    options = "D"
+
+                nk = (k + 1) % 3
+                best_val = None
+                best_move = ""
+                for move in options:
+                    dr, dc = steps[move]
+                    val = best[r + dr][c + dc][nk]
+                    if best_val is None or val > best_val:
+                        best_val = val
+                        best_move = move
+
+                best[r][c][k] = grid[r][c] + best_val
+                choice[r][c][k] = best_move
+
+    # Reconstruct the path
+    path = []
+    r = c = k = 0
+    while (r, c) != (rows - 1, cols - 1):
+        move = choice[r][c][k]
+        path.append(move)
+        dr, dc = steps[move]
+        r += dr
+        c += dc
+        k = (k + 1) % 3
+
+    return best[0][0][0], "".join(path)

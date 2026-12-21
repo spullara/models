@@ -1,0 +1,142 @@
+Model: claude-sonnet-5-6
+Provider: anthropic
+Evaluated: 2026-12-21T19:24:16.859847+00:00
+
+=== TIMING ===
+Response time: 6.54s
+
+=== CODE EXTRACTION ===
+Method: markdown_python
+Syntax valid: YES
+
+=== EXECUTION ===
+Returned sum: 60
+Calculated sum: 60
+Sum matches: YES
+Path valid: YES
+
+=== RAW RESPONSE ===
+This uses dynamic programming over the state `(row, column, moves made mod 3)`. The move count matters because the same cell can be reached after a different number of moves, which changes when the forced diagonal occurs.
+
+```python
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """
+    Find the maximum-sum path from the top-left to the bottom-right of an N x N grid.
+
+    Moves are 'R' (right), 'D' (down) and 'X' (diagonal down-right).
+    Every 3rd move (3, 6, 9, ...) must be 'X' if a diagonal step stays
+    inside the grid. Otherwise 'R' or 'D' may be used.
+
+    The returned sum includes both the start and end cells.
+    Runs in O(N^2) time and space.
+    """
+    n = len(grid)
+    if n == 0:
+        return 0, ""
+    if any(len(row) != n for row in grid):
+        raise ValueError("grid must be square (N x N)")
+
+    steps = {"R": (0, 1), "D": (1, 0), "X": (1, 1)}
+
+    # best[i][j][m]: maximum sum from (i, j) to the end, including grid[i][j],
+    # given that the number of moves already made is congruent to m mod 3.
+    best = [[[None] * 3 for _ in range(n)] for _ in range(n)]
+    choice = [[[""] * 3 for _ in range(n)] for _ in range(n)]
+
+    for i in range(n - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            for m in range(3):
+                if i == n - 1 and j == n - 1:
+                    best[i][j][m] = grid[i][j]
+                    continue
+
+                # The next move is number (moves made + 1).
+                if m == 2 and i < n - 1 and j < n - 1:
+                    allowed = "X"
+                else:
+                    allowed = "RDX"
+
+                next_m = (m + 1) % 3
+                for move in allowed:
+                    di, dj = steps[move]
+                    r, c = i + di, j + dj
+                    if r >= n or c >= n:
+                        continue
+                    total = grid[i][j] + best[r][c][next_m]
+                    if best[i][j][m] is None or total > best[i][j][m]:
+                        best[i][j][m] = total
+                        choice[i][j][m] = move
+
+    # Reconstruct the path from the start.
+    path = []
+    i = j = m = 0
+    while i < n - 1 or j < n - 1:
+        move = choice[i][j][m]
+        path.append(move)
+        di, dj = steps[move]
+        i, j = i + di, j + dj
+        m = (m + 1) % 3
+
+    return best[0][0][0], "".join(path)
+```
+
+=== EXTRACTED CODE ===
+def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
+    """
+    Find the maximum-sum path from the top-left to the bottom-right of an N x N grid.
+
+    Moves are 'R' (right), 'D' (down) and 'X' (diagonal down-right).
+    Every 3rd move (3, 6, 9, ...) must be 'X' if a diagonal step stays
+    inside the grid. Otherwise 'R' or 'D' may be used.
+
+    The returned sum includes both the start and end cells.
+    Runs in O(N^2) time and space.
+    """
+    n = len(grid)
+    if n == 0:
+        return 0, ""
+    if any(len(row) != n for row in grid):
+        raise ValueError("grid must be square (N x N)")
+
+    steps = {"R": (0, 1), "D": (1, 0), "X": (1, 1)}
+
+    # best[i][j][m]: maximum sum from (i, j) to the end, including grid[i][j],
+    # given that the number of moves already made is congruent to m mod 3.
+    best = [[[None] * 3 for _ in range(n)] for _ in range(n)]
+    choice = [[[""] * 3 for _ in range(n)] for _ in range(n)]
+
+    for i in range(n - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            for m in range(3):
+                if i == n - 1 and j == n - 1:
+                    best[i][j][m] = grid[i][j]
+                    continue
+
+                # The next move is number (moves made + 1).
+                if m == 2 and i < n - 1 and j < n - 1:
+                    allowed = "X"
+                else:
+                    allowed = "RDX"
+
+                next_m = (m + 1) % 3
+                for move in allowed:
+                    di, dj = steps[move]
+                    r, c = i + di, j + dj
+                    if r >= n or c >= n:
+                        continue
+                    total = grid[i][j] + best[r][c][next_m]
+                    if best[i][j][m] is None or total > best[i][j][m]:
+                        best[i][j][m] = total
+                        choice[i][j][m] = move
+
+    # Reconstruct the path from the start.
+    path = []
+    i = j = m = 0
+    while i < n - 1 or j < n - 1:
+        move = choice[i][j][m]
+        path.append(move)
+        di, dj = steps[move]
+        i, j = i + di, j + dj
+        m = (m + 1) % 3
+
+    return best[0][0][0], "".join(path)
