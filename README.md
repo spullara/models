@@ -1,7 +1,7 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-21 14:03:34
+Last updated: 2026-12-21 19:24:42
 
 ## Updates This Week (2026-12-15 to 2026-12-21)
 
@@ -10,6 +10,13 @@ Last updated: 2026-12-21 14:03:34
 **Added**
 
 - gpt-live-1.2 (added: 2026-12-18)
+
+### Anthropic
+
+**Added**
+
+- claude-opus-5-6 (added: 2026-12-21)
+- claude-sonnet-5-6 (added: 2026-12-21)
 
 ### Gemini
 
@@ -66,7 +73,7 @@ Model counts shown as: **Available/Deleted**
 
 **OpenAI**: 95/119
 
-**Anthropic**: 14/14
+**Anthropic**: 16/14
 
 **Gemini**: 50/122
 
@@ -313,6 +320,8 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- claude-sonnet-5-6 (added: 2026-12-21)
+- claude-opus-5-6 (added: 2026-12-21)
 - claude-fable-5-2 (added: 2026-11-09)
 - claude-haiku-5-5 (added: 2026-10-07)
 - claude-sonnet-5-5 (added: 2026-09-28)
