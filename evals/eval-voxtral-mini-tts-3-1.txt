@@ -1,9 +1,9 @@
 Model: voxtral-mini-tts-3-1
 Provider: mistral
-Evaluated: 2026-11-16T23:32:08.089885+00:00
+Evaluated: 2026-12-21T14:03:09.694824+00:00
 
 === TIMING ===
-Response time: 0.53s
+Response time: 0.3s
 
 === CODE EXTRACTION ===
 Method: None
