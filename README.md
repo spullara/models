@@ -1,9 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-19 01:20:42
+Last updated: 2026-12-21 14:03:34
 
-## Updates This Week (2026-12-13 to 2026-12-19)
+## Updates This Week (2026-12-15 to 2026-12-21)
 
 ### OpenAI
 
@@ -25,15 +25,19 @@ Last updated: 2026-12-19 01:20:42
 - models/antigravity-preview-latest (deleted: 2026-12-18)
 - models/deep-research-max-preview-04-2026 (deleted: 2026-12-15)
 
+### Mistral
+
+**Added**
+
+- voxtral-mini-transcribe-3-1 (added: 2026-12-21)
+- voxtral-mini-transcribe-realtime-3-1 (added: 2026-12-21)
+- voxtral-small-transcribe-3-1 (added: 2026-12-21)
+
 ### Qwen
 
 **Added**
 
 - deepseek-v4.1-flash-1214 (added: 2026-12-15)
-
-**Deleted**
-
-- decision-model-preview (deleted: 2026-12-14)
 
 ### Meta
 
@@ -68,7 +72,7 @@ Model counts shown as: **Available/Deleted**
 
 **Grok**: 12/23
 
-**Mistral**: 51/80
+**Mistral**: 55/79
 
 **DeepSeek**: 2/4
 
@@ -568,6 +572,10 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- voxtral-small-transcribe-3-1 (added: 2026-12-21)
+- voxtral-mini-transcribe-realtime-3-1 (added: 2026-12-21)
+- voxtral-mini-transcribe-3-1 (added: 2026-12-21)
+- voxtral-mini-tts-3-1 (added: 2026-11-16)
 - voxtral-small-transcribe-3-0 (added: 2026-10-20)
 - voxtral-small-transcribe-3 (added: 2026-10-20)
 - voxtral-mini-tts-3-0 (added: 2026-10-20)
@@ -625,7 +633,6 @@ Model counts shown as: **Available/Deleted**
 - zai-glm-5-4 (deleted: 2026-12-02)
 - labs-leanstral-1-5-1 (deleted: 2026-11-18)
 - labs-leanstral-1-5 (deleted: 2026-11-18)
-- voxtral-mini-tts-3-1 (deleted: 2026-11-17)
 - mistral-large-latest (deleted: 2026-11-13)
 - mistral-large-4-0 (deleted: 2026-11-13)
 - mistral-large-4 (deleted: 2026-11-13)
