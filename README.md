@@ -1,9 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-21 19:24:42
+Last updated: 2026-12-22 16:04:48
 
-## Updates This Week (2026-12-15 to 2026-12-21)
+## Updates This Week (2026-12-16 to 2026-12-22)
 
 ### OpenAI
 
@@ -24,13 +24,11 @@ Last updated: 2026-12-21 19:24:42
 
 - models/gemini-4-helium (added: 2026-12-18)
 - models/gemini-helium (added: 2026-12-18)
-- models/lyria-4 (added: 2026-12-15)
 
 **Deleted**
 
 - models/antigravity-preview-09-2026 (deleted: 2026-12-18)
 - models/antigravity-preview-latest (deleted: 2026-12-18)
-- models/deep-research-max-preview-04-2026 (deleted: 2026-12-15)
 
 ### Mistral
 
@@ -39,12 +37,6 @@ Last updated: 2026-12-21 19:24:42
 - voxtral-mini-transcribe-3-1 (added: 2026-12-21)
 - voxtral-mini-transcribe-realtime-3-1 (added: 2026-12-21)
 - voxtral-small-transcribe-3-1 (added: 2026-12-21)
-
-### Qwen
-
-**Added**
-
-- deepseek-v4.1-flash-1214 (added: 2026-12-15)
 
 ### Meta
 
@@ -58,6 +50,12 @@ Last updated: 2026-12-21 19:24:42
 
 - muse-spark-1.2-contributor (deleted: 2026-12-16)
 - muse-spark-1.3-contributor (deleted: 2026-12-16)
+
+### NVIDIA
+
+**Deleted**
+
+- nvidia/nemotron-3-nano-30b-a3b (deleted: 2026-12-22)
 
 ### Z.AI
 
@@ -89,7 +87,7 @@ Model counts shown as: **Available/Deleted**
 
 **Meta**: 12/3
 
-**NVIDIA**: 6/1
+**NVIDIA**: 5/2
 
 **Z.AI**: 15/3
 
@@ -1023,10 +1021,10 @@ Model counts shown as: **Available/Deleted**
 - nvidia/nemotron-3.5-lightning (added: 2026-08-11)
 - nvidia/nemotron-3-ultra-550b-a55b (added: 2026-07-27)
 - nvidia/nemotron-3-super-120b-a12b (added: 2026-07-27)
-- nvidia/nemotron-3-nano-30b-a3b (added: 2026-07-27)
 
 ### Deleted Models
 
+- nvidia/nemotron-3-nano-30b-a3b (deleted: 2026-12-22)
 - nvidia/nemotron-3.5-content-safety (deleted: 2026-11-30)
 
 ## Z.AI
