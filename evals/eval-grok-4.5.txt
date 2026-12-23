@@ -1,9 +1,9 @@
 Model: grok-4.5
 Provider: grok
-Evaluated: 2026-11-21T04:53:13.667360+00:00
+Evaluated: 2026-12-23T16:27:09.885326+00:00
 
 === TIMING ===
-Response time: 43.83s
+Response time: 11.05s
 
 === CODE EXTRACTION ===
 Method: markdown_python
@@ -26,46 +26,42 @@ def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
 
     from functools import lru_cache
 
-    @lru_cache(None)
-    def dfs(r: int, c: int, move_num: int) -> tuple[int, str]:
-        """Max sum of cells visited after (r,c), plus move-string to end."""
-        if r == n - 1 and c == n - 1:
-            return (0, "")
+    deltas = {'R': (0, 1), 'D': (1, 0), 'X': (1, 1)}
 
-        must_diag = (move_num % 3 == 0)
-        can_diag = (r + 1 < n and c + 1 < n)
-        moves: list[tuple[str, int, int]] = []
+    @lru_cache(maxsize=None)
+    def dfs(r: int, c: int, moves_made: int) -> tuple[float, str]:
+        if r == n - 1 and c == n - 1:
+            return (0.0, "")
+
+        next_num = moves_made + 1
+        must_diag = (next_num % 3 == 0)
 
         if must_diag:
-            if can_diag:
-                moves.append(("X", r + 1, c + 1))
+            nr, nc = r + 1, c + 1
+            if nr < n and nc < n:
+                opts = ['X']
             else:
-                if c + 1 < n:
-                    moves.append(("R", r, c + 1))
-                if r + 1 < n:
-                    moves.append(("D", r + 1, c))
+                opts = ['R', 'D']
         else:
-            if c + 1 < n:
-                moves.append(("R", r, c + 1))
-            if r + 1 < n:
-                moves.append(("D", r + 1, c))
-            if can_diag:
-                moves.append(("X", r + 1, c + 1))
+            opts = ['R', 'D', 'X']
 
-        best_s = float("-inf")
-        best_p = ""
-        for ch, nr, nc in moves:
-            sub_s, sub_p = dfs(nr, nc, move_num + 1)
-            total = grid[nr][nc] + sub_s
-            cand = ch + sub_p
-            if total > best_s or (total == best_s and cand < best_p):
-                best_s = total
-                best_p = cand
+        best_sum = float('-inf')
+        best_path = ""
 
-        return (best_s, best_p)
+        for move in opts:
+            dr, dc = deltas[move]
+            nr, nc = r + dr, c + dc
+            if nr < n and nc < n:
+                sub_sum, sub_path = dfs(nr, nc, moves_made + 1)
+                total = grid[nr][nc] + sub_sum
+                if total > best_sum:
+                    best_sum = total
+                    best_path = move + sub_path
 
-    rest, path = dfs(0, 0, 1)
-    return (grid[0][0] + rest, path)
+        return (best_sum, best_path)
+
+    add_sum, path = dfs(0, 0, 0)
+    return (int(grid[0][0] + add_sum), path)
 ```
 
 === EXTRACTED CODE ===
@@ -78,43 +74,39 @@ def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
 
     from functools import lru_cache
 
-    @lru_cache(None)
-    def dfs(r: int, c: int, move_num: int) -> tuple[int, str]:
-        """Max sum of cells visited after (r,c), plus move-string to end."""
-        if r == n - 1 and c == n - 1:
-            return (0, "")
+    deltas = {'R': (0, 1), 'D': (1, 0), 'X': (1, 1)}
 
-        must_diag = (move_num % 3 == 0)
-        can_diag = (r + 1 < n and c + 1 < n)
-        moves: list[tuple[str, int, int]] = []
+    @lru_cache(maxsize=None)
+    def dfs(r: int, c: int, moves_made: int) -> tuple[float, str]:
+        if r == n - 1 and c == n - 1:
+            return (0.0, "")
+
+        next_num = moves_made + 1
+        must_diag = (next_num % 3 == 0)
 
         if must_diag:
-            if can_diag:
-                moves.append(("X", r + 1, c + 1))
+            nr, nc = r + 1, c + 1
+            if nr < n and nc < n:
+                opts = ['X']
             else:
-                if c + 1 < n:
-                    moves.append(("R", r, c + 1))
-                if r + 1 < n:
-                    moves.append(("D", r + 1, c))
+                opts = ['R', 'D']
         else:
-            if c + 1 < n:
-                moves.append(("R", r, c + 1))
-            if r + 1 < n:
-                moves.append(("D", r + 1, c))
-            if can_diag:
-                moves.append(("X", r + 1, c + 1))
+            opts = ['R', 'D', 'X']
 
-        best_s = float("-inf")
-        best_p = ""
-        for ch, nr, nc in moves:
-            sub_s, sub_p = dfs(nr, nc, move_num + 1)
-            total = grid[nr][nc] + sub_s
-            cand = ch + sub_p
-            if total > best_s or (total == best_s and cand < best_p):
-                best_s = total
-                best_p = cand
+        best_sum = float('-inf')
+        best_path = ""
 
-        return (best_s, best_p)
+        for move in opts:
+            dr, dc = deltas[move]
+            nr, nc = r + dr, c + dc
+            if nr < n and nc < n:
+                sub_sum, sub_path = dfs(nr, nc, moves_made + 1)
+                total = grid[nr][nc] + sub_sum
+                if total > best_sum:
+                    best_sum = total
+                    best_path = move + sub_path
 
-    rest, path = dfs(0, 0, 1)
-    return (grid[0][0] + rest, path)
+        return (best_sum, best_path)
+
+    add_sum, path = dfs(0, 0, 0)
+    return (int(grid[0][0] + add_sum), path)
