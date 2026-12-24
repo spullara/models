@@ -1,9 +1,9 @@
 Model: grok-4.6
 Provider: grok
-Evaluated: 2026-12-23T16:27:20.965605+00:00
+Evaluated: 2026-12-24T10:28:46.235874+00:00
 
 === TIMING ===
-Response time: 55.38s
+Response time: 72.85s
 
 === CODE EXTRACTION ===
 Method: markdown_python
@@ -22,52 +22,41 @@ def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
     if n == 0:
         return (0, "")
 
-    NEG = float("-inf")
-    dp = [[[NEG] * 3 for _ in range(n)] for _ in range(n)]
-    parent = [[[None] * 3 for _ in range(n)] for _ in range(n)]
-    dp[0][0][0] = grid[0][0]
+    NEG = -10**18
+    # dp[i][j][m] = (max sum from (i, j) to end, path)
+    # m = moves already made % 3
+    dp = [[[(NEG, "") for _ in range(3)] for _ in range(n)] for _ in range(n)]
+    for m in range(3):
+        dp[n - 1][n - 1][m] = (grid[n - 1][n - 1], "")
 
-    for i in range(n):
-        for j in range(n):
+    for i in range(n - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            if i == n - 1 and j == n - 1:
+                continue
             for m in range(3):
-                if dp[i][j][m] == NEG:
-                    continue
-                must_diag = m == 2
+                nxt = (m + 1) % 3
+                require_diag = nxt == 0
                 can_x = i + 1 < n and j + 1 < n
                 can_r = j + 1 < n
                 can_d = i + 1 < n
                 options = []
-                if must_diag and can_x:
-                    options.append(("X", i + 1, j + 1))
+                if require_diag and can_x:
+                    s, p = dp[i + 1][j + 1][nxt]
+                    options.append((grid[i][j] + s, "X" + p))
                 else:
                     if can_r:
-                        options.append(("R", i, j + 1))
+                        s, p = dp[i][j + 1][nxt]
+                        options.append((grid[i][j] + s, "R" + p))
                     if can_d:
-                        options.append(("D", i + 1, j))
-                    if can_x and not must_diag:
-                        options.append(("X", i + 1, j + 1))
-                nm = (m + 1) % 3
-                for ch, ni, nj in options:
-                    val = dp[i][j][m] + grid[ni][nj]
-                    if val > dp[ni][nj][nm]:
-                        dp[ni][nj][nm] = val
-                        parent[ni][nj][nm] = (i, j, m, ch)
+                        s, p = dp[i + 1][j][nxt]
+                        options.append((grid[i][j] + s, "D" + p))
+                    if can_x:
+                        s, p = dp[i + 1][j + 1][nxt]
+                        options.append((grid[i][j] + s, "X" + p))
+                if options:
+                    dp[i][j][m] = max(options, key=lambda t: t[0])
 
-    best_m = 0
-    best = NEG
-    for m in range(3):
-        if dp[n - 1][n - 1][m] > best:
-            best = dp[n - 1][n - 1][m]
-            best_m = m
-
-    path_chars = []
-    i, j, m = n - 1, n - 1, best_m
-    while parent[i][j][m] is not None:
-        pi, pj, pm, ch = parent[i][j][m]
-        path_chars.append(ch)
-        i, j, m = pi, pj, pm
-    path_chars.reverse()
-    return (int(best), "".join(path_chars))
+    return dp[0][0][0]
 ```
 
 === EXTRACTED CODE ===
@@ -76,49 +65,38 @@ def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
     if n == 0:
         return (0, "")
 
-    NEG = float("-inf")
-    dp = [[[NEG] * 3 for _ in range(n)] for _ in range(n)]
-    parent = [[[None] * 3 for _ in range(n)] for _ in range(n)]
-    dp[0][0][0] = grid[0][0]
+    NEG = -10**18
+    # dp[i][j][m] = (max sum from (i, j) to end, path)
+    # m = moves already made % 3
+    dp = [[[(NEG, "") for _ in range(3)] for _ in range(n)] for _ in range(n)]
+    for m in range(3):
+        dp[n - 1][n - 1][m] = (grid[n - 1][n - 1], "")
 
-    for i in range(n):
-        for j in range(n):
+    for i in range(n - 1, -1, -1):
+        for j in range(n - 1, -1, -1):
+            if i == n - 1 and j == n - 1:
+                continue
             for m in range(3):
-                if dp[i][j][m] == NEG:
-                    continue
-                must_diag = m == 2
+                nxt = (m + 1) % 3
+                require_diag = nxt == 0
                 can_x = i + 1 < n and j + 1 < n
                 can_r = j + 1 < n
                 can_d = i + 1 < n
                 options = []
-                if must_diag and can_x:
-                    options.append(("X", i + 1, j + 1))
+                if require_diag and can_x:
+                    s, p = dp[i + 1][j + 1][nxt]
+                    options.append((grid[i][j] + s, "X" + p))
                 else:
                     if can_r:
-                        options.append(("R", i, j + 1))
+                        s, p = dp[i][j + 1][nxt]
+                        options.append((grid[i][j] + s, "R" + p))
                     if can_d:
-                        options.append(("D", i + 1, j))
-                    if can_x and not must_diag:
-                        options.append(("X", i + 1, j + 1))
-                nm = (m + 1) % 3
-                for ch, ni, nj in options:
-                    val = dp[i][j][m] + grid[ni][nj]
-                    if val > dp[ni][nj][nm]:
-                        dp[ni][nj][nm] = val
-                        parent[ni][nj][nm] = (i, j, m, ch)
+                        s, p = dp[i + 1][j][nxt]
+                        options.append((grid[i][j] + s, "D" + p))
+                    if can_x:
+                        s, p = dp[i + 1][j + 1][nxt]
+                        options.append((grid[i][j] + s, "X" + p))
+                if options:
+                    dp[i][j][m] = max(options, key=lambda t: t[0])
 
-    best_m = 0
-    best = NEG
-    for m in range(3):
-        if dp[n - 1][n - 1][m] > best:
-            best = dp[n - 1][n - 1][m]
-            best_m = m
-
-    path_chars = []
-    i, j, m = n - 1, n - 1, best_m
-    while parent[i][j][m] is not None:
-        pi, pj, pm, ch = parent[i][j][m]
-        path_chars.append(ch)
-        i, j, m = pi, pj, pm
-    path_chars.reverse()
-    return (int(best), "".join(path_chars))
+    return dp[0][0][0]
