@@ -1,9 +1,9 @@
 Model: grok-4.7
 Provider: grok
-Evaluated: 2026-12-23T16:28:16.371557+00:00
+Evaluated: 2026-12-24T10:29:59.109636+00:00
 
 === TIMING ===
-Response time: 195.05s
+Response time: 175.63s
 
 === CODE EXTRACTION ===
 Method: markdown_python
@@ -18,157 +18,135 @@ Path valid: YES
 === RAW RESPONSE ===
 ```python
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    n = len(grid)
-    if n == 0:
+    """Maximum-sum path from top-left to bottom-right.
+
+    Moves are R (right), D (down), and X (diagonal down-right). Move numbers
+    3, 6, 9, ... must be X when that step stays inside the grid; otherwise R
+    or D may be used. The sum includes every visited cell. Equal sums are
+    broken by the lexicographically smallest path string.
+    """
+    if not grid or not grid[0]:
         return (0, "")
-    if n == 1:
-        return (grid[0][0], "")
 
-    # best[i][j][mod] = max sum to reach (i, j) after (moves % 3) == mod
-    best: list[list[list[int | None]]] = [
-        [[None] * 3 for _ in range(n)] for _ in range(n)
-    ]
-    # parent[i][j][mod] = (prev_i, prev_j, prev_mod, move_char)
-    parent: list[list[list[tuple[int, int, int, str] | None]]] = [
-        [[None] * 3 for _ in range(n)] for _ in range(n)
-    ]
-    best[0][0][0] = grid[0][0]
+    n = len(grid)
+    best_sum = [[[0] * 3 for _ in range(n)] for _ in range(n)]
+    best_path = [[[""] * 3 for _ in range(n)] for _ in range(n)]
+    reachable = [[[False] * 3 for _ in range(n)] for _ in range(n)]
 
-    for s in range(2 * n - 1):
-        i_lo = max(0, s - (n - 1))
-        i_hi = min(s, n - 1)
-        for i in range(i_lo, i_hi + 1):
-            j = s - i
-            for mod in range(3):
-                cur = best[i][j][mod]
-                if cur is None or (i == n - 1 and j == n - 1):
-                    continue
-
-                # Next move index is moves_so_far + 1. When mod == 2 that
-                # index is 3, 6, 9, ... and diagonal is mandatory if in bounds.
-                must_diag = mod == 2
-                can_r = j + 1 < n
-                can_d = i + 1 < n
-                can_x = can_r and can_d
-
-                if must_diag and can_x:
-                    options = [(1, 1, "X")]
-                else:
-                    options = []
-                    if can_r:
-                        options.append((0, 1, "R"))
-                    if can_d:
-                        options.append((1, 0, "D"))
-                    if can_x:
-                        options.append((1, 1, "X"))
-
-                for di, dj, ch in options:
-                    ni, nj = i + di, j + dj
-                    nmod = (mod + 1) % 3
-                    nsum = cur + grid[ni][nj]
-                    prev = best[ni][nj][nmod]
-                    if prev is None or nsum > prev:
-                        best[ni][nj][nmod] = nsum
-                        parent[ni][nj][nmod] = (i, j, mod, ch)
-
-    end_sum: int | None = None
-    end_mod = 0
     for mod in range(3):
-        val = best[n - 1][n - 1][mod]
-        if val is not None and (end_sum is None or val > end_sum):
-            end_sum = val
-            end_mod = mod
+        best_sum[n - 1][n - 1][mod] = grid[n - 1][n - 1]
+        reachable[n - 1][n - 1][mod] = True
 
-    if end_sum is None:
-        return (grid[0][0], "")
+    for r in range(n - 1, -1, -1):
+        for c in range(n - 1, -1, -1):
+            if r == n - 1 and c == n - 1:
+                continue
+            can_x = r + 1 < n and c + 1 < n
+            can_r = c + 1 < n
+            can_d = r + 1 < n
+            for mod in range(3):
+                must_x = mod == 2
+                options: list[tuple[str, int, int]] = []
+                if must_x and can_x:
+                    options.append(("X", r + 1, c + 1))
+                else:
+                    if can_r:
+                        options.append(("R", r, c + 1))
+                    if can_d:
+                        options.append(("D", r + 1, c))
+                    if can_x:
+                        options.append(("X", r + 1, c + 1))
 
-    chars: list[str] = []
-    i, j, mod = n - 1, n - 1, end_mod
-    while (i, j) != (0, 0):
-        prev_state = parent[i][j][mod]
-        if prev_state is None:
-            break
-        pi, pj, pmod, ch = prev_state
-        chars.append(ch)
-        i, j, mod = pi, pj, pmod
-    chars.reverse()
-    return (end_sum, "".join(chars))
+                next_mod = (mod + 1) % 3
+                found = False
+                chosen_sum = 0
+                chosen_path = ""
+                for move, nr, nc in options:
+                    if not reachable[nr][nc][next_mod]:
+                        continue
+                    total = grid[r][c] + best_sum[nr][nc][next_mod]
+                    path = move + best_path[nr][nc][next_mod]
+                    if (
+                        not found
+                        or total > chosen_sum
+                        or (total == chosen_sum and path < chosen_path)
+                    ):
+                        found = True
+                        chosen_sum = total
+                        chosen_path = path
+                if found:
+                    reachable[r][c][mod] = True
+                    best_sum[r][c][mod] = chosen_sum
+                    best_path[r][c][mod] = chosen_path
+
+    if not reachable[0][0][0]:
+        return (0, "")
+    return (best_sum[0][0][0], best_path[0][0][0])
 ```
 
 === EXTRACTED CODE ===
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    n = len(grid)
-    if n == 0:
+    """Maximum-sum path from top-left to bottom-right.
+
+    Moves are R (right), D (down), and X (diagonal down-right). Move numbers
+    3, 6, 9, ... must be X when that step stays inside the grid; otherwise R
+    or D may be used. The sum includes every visited cell. Equal sums are
+    broken by the lexicographically smallest path string.
+    """
+    if not grid or not grid[0]:
         return (0, "")
-    if n == 1:
-        return (grid[0][0], "")
 
-    # best[i][j][mod] = max sum to reach (i, j) after (moves % 3) == mod
-    best: list[list[list[int | None]]] = [
-        [[None] * 3 for _ in range(n)] for _ in range(n)
-    ]
-    # parent[i][j][mod] = (prev_i, prev_j, prev_mod, move_char)
-    parent: list[list[list[tuple[int, int, int, str] | None]]] = [
-        [[None] * 3 for _ in range(n)] for _ in range(n)
-    ]
-    best[0][0][0] = grid[0][0]
+    n = len(grid)
+    best_sum = [[[0] * 3 for _ in range(n)] for _ in range(n)]
+    best_path = [[[""] * 3 for _ in range(n)] for _ in range(n)]
+    reachable = [[[False] * 3 for _ in range(n)] for _ in range(n)]
 
-    for s in range(2 * n - 1):
-        i_lo = max(0, s - (n - 1))
-        i_hi = min(s, n - 1)
-        for i in range(i_lo, i_hi + 1):
-            j = s - i
-            for mod in range(3):
-                cur = best[i][j][mod]
-                if cur is None or (i == n - 1 and j == n - 1):
-                    continue
-
-                # Next move index is moves_so_far + 1. When mod == 2 that
-                # index is 3, 6, 9, ... and diagonal is mandatory if in bounds.
-                must_diag = mod == 2
-                can_r = j + 1 < n
-                can_d = i + 1 < n
-                can_x = can_r and can_d
-
-                if must_diag and can_x:
-                    options = [(1, 1, "X")]
-                else:
-                    options = []
-                    if can_r:
-                        options.append((0, 1, "R"))
-                    if can_d:
-                        options.append((1, 0, "D"))
-                    if can_x:
-                        options.append((1, 1, "X"))
-
-                for di, dj, ch in options:
-                    ni, nj = i + di, j + dj
-                    nmod = (mod + 1) % 3
-                    nsum = cur + grid[ni][nj]
-                    prev = best[ni][nj][nmod]
-                    if prev is None or nsum > prev:
-                        best[ni][nj][nmod] = nsum
-                        parent[ni][nj][nmod] = (i, j, mod, ch)
-
-    end_sum: int | None = None
-    end_mod = 0
     for mod in range(3):
-        val = best[n - 1][n - 1][mod]
-        if val is not None and (end_sum is None or val > end_sum):
-            end_sum = val
-            end_mod = mod
+        best_sum[n - 1][n - 1][mod] = grid[n - 1][n - 1]
+        reachable[n - 1][n - 1][mod] = True
 
-    if end_sum is None:
-        return (grid[0][0], "")
+    for r in range(n - 1, -1, -1):
+        for c in range(n - 1, -1, -1):
+            if r == n - 1 and c == n - 1:
+                continue
+            can_x = r + 1 < n and c + 1 < n
+            can_r = c + 1 < n
+            can_d = r + 1 < n
+            for mod in range(3):
+                must_x = mod == 2
+                options: list[tuple[str, int, int]] = []
+                if must_x and can_x:
+                    options.append(("X", r + 1, c + 1))
+                else:
+                    if can_r:
+                        options.append(("R", r, c + 1))
+                    if can_d:
+                        options.append(("D", r + 1, c))
+                    if can_x:
+                        options.append(("X", r + 1, c + 1))
 
-    chars: list[str] = []
-    i, j, mod = n - 1, n - 1, end_mod
-    while (i, j) != (0, 0):
-        prev_state = parent[i][j][mod]
-        if prev_state is None:
-            break
-        pi, pj, pmod, ch = prev_state
-        chars.append(ch)
-        i, j, mod = pi, pj, pmod
-    chars.reverse()
-    return (end_sum, "".join(chars))
+                next_mod = (mod + 1) % 3
+                found = False
+                chosen_sum = 0
+                chosen_path = ""
+                for move, nr, nc in options:
+                    if not reachable[nr][nc][next_mod]:
+                        continue
+                    total = grid[r][c] + best_sum[nr][nc][next_mod]
+                    path = move + best_path[nr][nc][next_mod]
+                    if (
+                        not found
+                        or total > chosen_sum
+                        or (total == chosen_sum and path < chosen_path)
+                    ):
+                        found = True
+                        chosen_sum = total
+                        chosen_path = path
+                if found:
+                    reachable[r][c][mod] = True
+                    best_sum[r][c][mod] = chosen_sum
+                    best_path[r][c][mod] = chosen_path
+
+    if not reachable[0][0][0]:
+        return (0, "")
+    return (best_sum[0][0][0], best_path[0][0][0])
