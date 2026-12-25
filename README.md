@@ -1,15 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-24 10:33:17
+Last updated: 2026-12-25 05:54:29
 
-## Updates This Week (2026-12-18 to 2026-12-24)
-
-### OpenAI
-
-**Added**
-
-- gpt-live-1.2 (added: 2026-12-18)
+## Updates This Week (2026-12-19 to 2026-12-25)
 
 ### Anthropic
 
@@ -18,17 +12,13 @@ Last updated: 2026-12-24 10:33:17
 - claude-opus-5-6 (added: 2026-12-21)
 - claude-sonnet-5-6 (added: 2026-12-21)
 
-### Gemini
-
-**Added**
-
-- models/gemini-4-helium (added: 2026-12-18)
-- models/gemini-helium (added: 2026-12-18)
+### Grok
 
 **Deleted**
 
-- models/antigravity-preview-09-2026 (deleted: 2026-12-18)
-- models/antigravity-preview-latest (deleted: 2026-12-18)
+- grok-imagine-video (deleted: 2026-12-25)
+- grok-imagine-video-1.5 (deleted: 2026-12-25)
+- grok-imagine-video-1.5-lite (deleted: 2026-12-25)
 
 ### Mistral
 
@@ -62,7 +52,7 @@ Model counts shown as: **Available/Deleted**
 
 **Gemini**: 50/122
 
-**Grok**: 12/23
+**Grok**: 9/26
 
 **Mistral**: 55/79
 
@@ -523,21 +513,21 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
-- grok-imagine-video-1.5-lite (added: 2026-10-01)
 - grok-4.7 (added: 2026-09-21)
 - grok-4.6 (added: 2026-08-12)
 - grok-imagine-image-2.0 (added: 2026-08-11)
 - grok-4.5 (added: 2026-07-08)
-- grok-imagine-video-1.5 (added: 2026-06-17)
 - grok-4.3 (added: 2026-04-30)
 - grok-4.20-multi-agent-0309 (added: 2026-03-19)
 - grok-4.20-0309-reasoning (added: 2026-03-19)
 - grok-4.20-0309-non-reasoning (added: 2026-03-19)
-- grok-imagine-video (added: 2026-01-29)
 - grok-imagine-image (added: 2026-01-29)
 
 ### Deleted Models
 
+- grok-imagine-video-1.5-lite (deleted: 2026-12-25)
+- grok-imagine-video-1.5 (deleted: 2026-12-25)
+- grok-imagine-video (deleted: 2026-12-25)
 - grok-build-0.1 (deleted: 2026-11-19)
 - grok-imagine-image-quality (deleted: 2026-11-02)
 - grok-imagine-video-0428 (deleted: 2026-06-26)
