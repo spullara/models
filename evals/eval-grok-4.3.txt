@@ -1,9 +1,9 @@
 Model: grok-4.3
 Provider: grok
-Evaluated: 2026-12-25T14:27:21.986617+00:00
+Evaluated: 2026-12-25T22:41:02.710930+00:00
 
 === TIMING ===
-Response time: 16.08s
+Response time: 25.88s
 
 === CODE EXTRACTION ===
 Method: markdown_python
@@ -17,96 +17,104 @@ Path valid: YES
 
 === RAW RESPONSE ===
 ```python
+from functools import cache
+
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    if not grid or not grid[0]:
-        return (0, "")
     N = len(grid)
-    directions = {'R': (0, 1), 'D': (1, 0), 'X': (1, 1)}
-    move_order = ['R', 'D', 'X']
-
-    from functools import lru_cache
-
-    @lru_cache(None)
-    def dfs(i: int, j: int, moves: int) -> tuple[int, str]:
+    if N == 0:
+        return 0, ""
+    if N == 1:
+        return grid[0][0], ""
+    
+    @cache
+    def dp(i: int, j: int, mod: int) -> tuple[int, str]:
         if i == N - 1 and j == N - 1:
-            return (grid[i][j], "")
+            return 0, ""
+        
+        forced = (mod == 2)
+        candidates = []
+        
+        if forced:
+            if i + 1 < N and j + 1 < N:
+                candidates = [(1, 1, 'X')]
+            else:
+                if i + 1 < N:
+                    candidates.append((1, 0, 'D'))
+                if j + 1 < N:
+                    candidates.append((0, 1, 'R'))
+        else:
+            if j + 1 < N:
+                candidates.append((0, 1, 'R'))
+            if i + 1 < N:
+                candidates.append((1, 0, 'D'))
+            if i + 1 < N and j + 1 < N:
+                candidates.append((1, 1, 'X'))
+        
         best_sum = float('-inf')
         best_path = ""
-        mod = moves % 3
-        must_diagonal = (mod == 2)
-        candidates = ['X'] if must_diagonal else move_order
-        for move in candidates:
-            di, dj = directions[move]
+        
+        for di, dj, move in candidates:
             ni, nj = i + di, j + dj
-            if 0 <= ni < N and 0 <= nj < N:
-                sub_sum, sub_path = dfs(ni, nj, moves + 1)
-                if sub_sum != float('-inf'):
-                    total = grid[i][j] + sub_sum
-                    path = move + sub_path
-                    if total > best_sum:
-                        best_sum = total
-                        best_path = path
-        if must_diagonal and best_sum == float('-inf'):
-            for move in ['R', 'D']:
-                di, dj = directions[move]
-                ni, nj = i + di, j + dj
-                if 0 <= ni < N and 0 <= nj < N:
-                    sub_sum, sub_path = dfs(ni, nj, moves + 1)
-                    if sub_sum != float('-inf'):
-                        total = grid[i][j] + sub_sum
-                        path = move + sub_path
-                        if total > best_sum:
-                            best_sum = total
-                            best_path = path
-        return (best_sum, best_path)
-
-    total, path = dfs(0, 0, 0)
-    return (total, path)
+            sub_add, sub_path = dp(ni, nj, (mod + 1) % 3)
+            total_add = grid[ni][nj] + sub_add
+            if total_add > best_sum:
+                best_sum = total_add
+                best_path = move + sub_path
+        
+        return best_sum, best_path
+    
+    add_sum, path = dp(0, 0, 0)
+    total = grid[0][0] + add_sum
+    return total, path
 ```
 
 === EXTRACTED CODE ===
+from functools import cache
+
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    if not grid or not grid[0]:
-        return (0, "")
     N = len(grid)
-    directions = {'R': (0, 1), 'D': (1, 0), 'X': (1, 1)}
-    move_order = ['R', 'D', 'X']
-
-    from functools import lru_cache
-
-    @lru_cache(None)
-    def dfs(i: int, j: int, moves: int) -> tuple[int, str]:
+    if N == 0:
+        return 0, ""
+    if N == 1:
+        return grid[0][0], ""
+    
+    @cache
+    def dp(i: int, j: int, mod: int) -> tuple[int, str]:
         if i == N - 1 and j == N - 1:
-            return (grid[i][j], "")
+            return 0, ""
+        
+        forced = (mod == 2)
+        candidates = []
+        
+        if forced:
+            if i + 1 < N and j + 1 < N:
+                candidates = [(1, 1, 'X')]
+            else:
+                if i + 1 < N:
+                    candidates.append((1, 0, 'D'))
+                if j + 1 < N:
+                    candidates.append((0, 1, 'R'))
+        else:
+            if j + 1 < N:
+                candidates.append((0, 1, 'R'))
+            if i + 1 < N:
+                candidates.append((1, 0, 'D'))
+            if i + 1 < N and j + 1 < N:
+                candidates.append((1, 1, 'X'))
+        
         best_sum = float('-inf')
         best_path = ""
-        mod = moves % 3
-        must_diagonal = (mod == 2)
-        candidates = ['X'] if must_diagonal else move_order
-        for move in candidates:
-            di, dj = directions[move]
+        
+        for di, dj, move in candidates:
             ni, nj = i + di, j + dj
-            if 0 <= ni < N and 0 <= nj < N:
-                sub_sum, sub_path = dfs(ni, nj, moves + 1)
-                if sub_sum != float('-inf'):
-                    total = grid[i][j] + sub_sum
-                    path = move + sub_path
-                    if total > best_sum:
-                        best_sum = total
-                        best_path = path
-        if must_diagonal and best_sum == float('-inf'):
-            for move in ['R', 'D']:
-                di, dj = directions[move]
-                ni, nj = i + di, j + dj
-                if 0 <= ni < N and 0 <= nj < N:
-                    sub_sum, sub_path = dfs(ni, nj, moves + 1)
-                    if sub_sum != float('-inf'):
-                        total = grid[i][j] + sub_sum
-                        path = move + sub_path
-                        if total > best_sum:
-                            best_sum = total
-                            best_path = path
-        return (best_sum, best_path)
-
-    total, path = dfs(0, 0, 0)
-    return (total, path)
+            sub_add, sub_path = dp(ni, nj, (mod + 1) % 3)
+            total_add = grid[ni][nj] + sub_add
+            if total_add > best_sum:
+                best_sum = total_add
+                best_path = move + sub_path
+        
+        return best_sum, best_path
+    
+    add_sum, path = dp(0, 0, 0)
+    total = grid[0][0] + add_sum
+    return total, path
