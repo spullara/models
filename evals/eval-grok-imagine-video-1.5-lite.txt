@@ -1,6 +1,6 @@
 Model: grok-imagine-video-1.5-lite
 Provider: grok
-Evaluated: 2026-12-25T05:55:07.005499+00:00
+Evaluated: 2026-12-25T06:06:06.928144+00:00
 
 === TIMING ===
 Response time: 0.15s
