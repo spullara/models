@@ -1,7 +1,7 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-25 05:54:29
+Last updated: 2026-12-25 05:55:28
 
 ## Updates This Week (2026-12-19 to 2026-12-25)
 
@@ -16,9 +16,13 @@ Last updated: 2026-12-25 05:54:29
 
 **Deleted**
 
-- grok-imagine-video (deleted: 2026-12-25)
-- grok-imagine-video-1.5 (deleted: 2026-12-25)
-- grok-imagine-video-1.5-lite (deleted: 2026-12-25)
+- grok-4.20-0309-non-reasoning (deleted: 2026-12-25)
+- grok-4.20-0309-reasoning (deleted: 2026-12-25)
+- grok-4.20-multi-agent-0309 (deleted: 2026-12-25)
+- grok-4.3 (deleted: 2026-12-25)
+- grok-4.5 (deleted: 2026-12-25)
+- grok-4.6 (deleted: 2026-12-25)
+- grok-4.7 (deleted: 2026-12-25)
 
 ### Mistral
 
@@ -52,7 +56,7 @@ Model counts shown as: **Available/Deleted**
 
 **Gemini**: 50/122
 
-**Grok**: 9/26
+**Grok**: 5/30
 
 **Mistral**: 55/79
 
@@ -513,21 +517,21 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
-- grok-4.7 (added: 2026-09-21)
-- grok-4.6 (added: 2026-08-12)
+- grok-imagine-video-1.5-lite (added: 2026-10-01)
 - grok-imagine-image-2.0 (added: 2026-08-11)
-- grok-4.5 (added: 2026-07-08)
-- grok-4.3 (added: 2026-04-30)
-- grok-4.20-multi-agent-0309 (added: 2026-03-19)
-- grok-4.20-0309-reasoning (added: 2026-03-19)
-- grok-4.20-0309-non-reasoning (added: 2026-03-19)
+- grok-imagine-video-1.5 (added: 2026-06-17)
+- grok-imagine-video (added: 2026-01-29)
 - grok-imagine-image (added: 2026-01-29)
 
 ### Deleted Models
 
-- grok-imagine-video-1.5-lite (deleted: 2026-12-25)
-- grok-imagine-video-1.5 (deleted: 2026-12-25)
-- grok-imagine-video (deleted: 2026-12-25)
+- grok-4.7 (deleted: 2026-12-25)
+- grok-4.6 (deleted: 2026-12-25)
+- grok-4.5 (deleted: 2026-12-25)
+- grok-4.3 (deleted: 2026-12-25)
+- grok-4.20-multi-agent-0309 (deleted: 2026-12-25)
+- grok-4.20-0309-reasoning (deleted: 2026-12-25)
+- grok-4.20-0309-non-reasoning (deleted: 2026-12-25)
 - grok-build-0.1 (deleted: 2026-11-19)
 - grok-imagine-image-quality (deleted: 2026-11-02)
 - grok-imagine-video-0428 (deleted: 2026-06-26)
