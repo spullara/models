@@ -1,9 +1,9 @@
 Model: grok-imagine-video
 Provider: grok
-Evaluated: 2026-12-25T06:06:06.625300+00:00
+Evaluated: 2026-12-25T14:22:08.447245+00:00
 
 === TIMING ===
-Response time: 0.15s
+Response time: 0.16s
 
 === CODE EXTRACTION ===
 Method: None
