@@ -1,9 +1,9 @@
 Model: grok-4.5
 Provider: grok
-Evaluated: 2026-12-25T14:27:38.097912+00:00
+Evaluated: 2026-12-25T22:41:28.618554+00:00
 
 === TIMING ===
-Response time: 28.89s
+Response time: 34.35s
 
 === CODE EXTRACTION ===
 Method: markdown_python
@@ -18,129 +18,115 @@ Path valid: YES
 === RAW RESPONSE ===
 ```python
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    n = len(grid)
-    if n == 0:
+    from functools import lru_cache
+
+    if not grid or not grid[0]:
         return (0, "")
+
+    n = len(grid)
     if n == 1:
         return (grid[0][0], "")
 
-    memo = {}
-
-    def can(r, c, move):
-        if move == 'R':
-            return c + 1 < n
-        if move == 'D':
-            return r + 1 < n
-        if move == 'X':
-            return r + 1 < n and c + 1 < n
-        return False
-
-    def nxt(r, c, move):
-        if move == 'R':
-            return r, c + 1
-        if move == 'D':
-            return r + 1, c
-        return r + 1, c + 1
-
-    def dfs(r, c, phase):
-        key = (r, c, phase)
-        if key in memo:
-            return memo[key]
-
+    @lru_cache(None)
+    def dfs(r: int, c: int, moves_made: int) -> tuple[float, str]:
         if r == n - 1 and c == n - 1:
-            result = (grid[r][c], "")
-            memo[key] = result
-            return result
+            return (0, "")
 
-        # phase == moves_made % 3; next move is forced diagonal when phase == 2
-        must_diagonal = (phase == 2)
+        next_move_num = moves_made + 1
+        must_diag = next_move_num % 3 == 0
+        can_x = r + 1 < n and c + 1 < n
+        can_r = c + 1 < n
+        can_d = r + 1 < n
 
-        if must_diagonal and can(r, c, 'X'):
-            candidates = ['X']
+        options = []
+        if must_diag:
+            if can_x:
+                options.append(("X", r + 1, c + 1))
+            else:
+                if can_r:
+                    options.append(("R", r, c + 1))
+                if can_d:
+                    options.append(("D", r + 1, c))
         else:
-            candidates = ['R', 'D', 'X']
+            if can_r:
+                options.append(("R", r, c + 1))
+            if can_d:
+                options.append(("D", r + 1, c))
+            if can_x:
+                options.append(("X", r + 1, c + 1))
 
-        best_sum = float('-inf')
+        if not options:
+            return (float("-inf"), "")
+
+        best_sum = float("-inf")
         best_path = ""
+        for char, nr, nc in options:
+            add_sum, add_path = dfs(nr, nc, moves_made + 1)
+            total = grid[nr][nc] + add_sum
+            path = char + add_path
+            if total > best_sum or (total == best_sum and (best_path == "" or path < best_path)):
+                best_sum = total
+                best_path = path
 
-        for move in candidates:
-            if can(r, c, move):
-                nr, nc = nxt(r, c, move)
-                sub_sum, sub_path = dfs(nr, nc, (phase + 1) % 3)
-                total = grid[r][c] + sub_sum
-                if total > best_sum:
-                    best_sum = total
-                    best_path = move + sub_path
+        return (best_sum, best_path)
 
-        memo[key] = (best_sum, best_path)
-        return memo[key]
-
-    total_sum, path = dfs(0, 0, 0)
-    if total_sum == float('-inf'):
-        return (0, "")
-    return (total_sum, path)
+    extra, path = dfs(0, 0, 0)
+    return (int(grid[0][0] + extra), path)
 ```
 
 === EXTRACTED CODE ===
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    n = len(grid)
-    if n == 0:
+    from functools import lru_cache
+
+    if not grid or not grid[0]:
         return (0, "")
+
+    n = len(grid)
     if n == 1:
         return (grid[0][0], "")
 
-    memo = {}
-
-    def can(r, c, move):
-        if move == 'R':
-            return c + 1 < n
-        if move == 'D':
-            return r + 1 < n
-        if move == 'X':
-            return r + 1 < n and c + 1 < n
-        return False
-
-    def nxt(r, c, move):
-        if move == 'R':
-            return r, c + 1
-        if move == 'D':
-            return r + 1, c
-        return r + 1, c + 1
-
-    def dfs(r, c, phase):
-        key = (r, c, phase)
-        if key in memo:
-            return memo[key]
-
+    @lru_cache(None)
+    def dfs(r: int, c: int, moves_made: int) -> tuple[float, str]:
         if r == n - 1 and c == n - 1:
-            result = (grid[r][c], "")
-            memo[key] = result
-            return result
+            return (0, "")
 
-        # phase == moves_made % 3; next move is forced diagonal when phase == 2
-        must_diagonal = (phase == 2)
+        next_move_num = moves_made + 1
+        must_diag = next_move_num % 3 == 0
+        can_x = r + 1 < n and c + 1 < n
+        can_r = c + 1 < n
+        can_d = r + 1 < n
 
-        if must_diagonal and can(r, c, 'X'):
-            candidates = ['X']
+        options = []
+        if must_diag:
+            if can_x:
+                options.append(("X", r + 1, c + 1))
+            else:
+                if can_r:
+                    options.append(("R", r, c + 1))
+                if can_d:
+                    options.append(("D", r + 1, c))
         else:
-            candidates = ['R', 'D', 'X']
+            if can_r:
+                options.append(("R", r, c + 1))
+            if can_d:
+                options.append(("D", r + 1, c))
+            if can_x:
+                options.append(("X", r + 1, c + 1))
 
-        best_sum = float('-inf')
+        if not options:
+            return (float("-inf"), "")
+
+        best_sum = float("-inf")
         best_path = ""
+        for char, nr, nc in options:
+            add_sum, add_path = dfs(nr, nc, moves_made + 1)
+            total = grid[nr][nc] + add_sum
+            path = char + add_path
+            if total > best_sum or (total == best_sum and (best_path == "" or path < best_path)):
+                best_sum = total
+                best_path = path
 
-        for move in candidates:
-            if can(r, c, move):
-                nr, nc = nxt(r, c, move)
-                sub_sum, sub_path = dfs(nr, nc, (phase + 1) % 3)
-                total = grid[r][c] + sub_sum
-                if total > best_sum:
-                    best_sum = total
-                    best_path = move + sub_path
+        return (best_sum, best_path)
 
-        memo[key] = (best_sum, best_path)
-        return memo[key]
-
-    total_sum, path = dfs(0, 0, 0)
-    if total_sum == float('-inf'):
-        return (0, "")
-    return (total_sum, path)
+    extra, path = dfs(0, 0, 0)
+    return (int(grid[0][0] + extra), path)
