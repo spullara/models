@@ -1,9 +1,9 @@
 Model: grok-4.7
 Provider: grok
-Evaluated: 2026-12-25T22:43:17.045558+00:00
+Evaluated: 2026-12-27T07:30:28.166816+00:00
 
 === TIMING ===
-Response time: 192.46s
+Response time: 98.13s
 
 === CODE EXTRACTION ===
 Method: markdown_python
@@ -18,119 +18,105 @@ Path valid: YES
 === RAW RESPONSE ===
 ```python
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    if not grid or not grid[0]:
+    n = len(grid)
+    if n == 0:
         return (0, "")
 
-    n = len(grid)
-    # best[r][c][mod] = (max sum to reach (r, c) in a move count ≡ mod (mod 3), path)
-    best = [[[None] * 3 for _ in range(n)] for _ in range(n)]
-    best[0][0][0] = (grid[0][0], "")
+    # best[r][c][phase] = (max sum from (r, c) through the end, path from here)
+    # phase = moves already made mod 3. Next move must be diagonal iff phase == 2.
+    best = [[[None for _ in range(3)] for _ in range(n)] for _ in range(n)]
+    for phase in range(3):
+        best[n - 1][n - 1][phase] = (grid[n - 1][n - 1], "")
 
-    # Moves only increase r+c, so increasing Manhattan distance is a valid topo order.
-    for dist in range(2 * n - 1):
-        for r in range(n):
+    for dist in range(2 * n - 3, -1, -1):
+        for r in range(max(0, dist - n + 1), min(dist, n - 1) + 1):
             c = dist - r
-            if c < 0 or c >= n:
-                continue
-            for mod in range(3):
-                state = best[r][c][mod]
-                if state is None or (r == n - 1 and c == n - 1):
-                    continue
+            value = grid[r][c]
+            for phase in range(3):
+                x_ok = r + 1 < n and c + 1 < n
+                right_ok = c + 1 < n
+                down_ok = r + 1 < n
+                forced = phase == 2
 
-                cur_sum, cur_path = state
-                # Move numbers 3, 6, 9, ... are exactly those taken when mod == 2.
-                must_diagonal = (mod + 1) % 3 == 0
-                can_r = c + 1 < n
-                can_d = r + 1 < n
-                can_x = can_r and can_d
-
-                if must_diagonal and can_x:
-                    options = [("X", r + 1, c + 1)]
+                if forced and x_ok:
+                    moves = (("X", r + 1, c + 1),)
                 else:
-                    options = []
-                    if can_r:
-                        options.append(("R", r, c + 1))
-                    if can_d:
-                        options.append(("D", r + 1, c))
-                    if can_x:
-                        options.append(("X", r + 1, c + 1))
+                    moves = []
+                    if right_ok:
+                        moves.append(("R", r, c + 1))
+                    if down_ok:
+                        moves.append(("D", r + 1, c))
+                    if (not forced) and x_ok:
+                        moves.append(("X", r + 1, c + 1))
 
-                for ch, nr, nc in options:
-                    new_sum = cur_sum + grid[nr][nc]
-                    new_path = cur_path + ch
-                    new_mod = (mod + 1) % 3
-                    prev = best[nr][nc][new_mod]
+                chosen = None
+                next_phase = (phase + 1) % 3
+                for move, nr, nc in moves:
+                    nxt = best[nr][nc][next_phase]
+                    if nxt is None:
+                        continue
+                    total = value + nxt[0]
+                    path = move + nxt[1]
                     if (
-                        prev is None
-                        or new_sum > prev[0]
-                        or (new_sum == prev[0] and new_path < prev[1])
+                        chosen is None
+                        or total > chosen[0]
+                        or (total == chosen[0] and path < chosen[1])
                     ):
-                        best[nr][nc][new_mod] = (new_sum, new_path)
+                        chosen = (total, path)
+                best[r][c][phase] = chosen
 
-    candidates = [
-        best[n - 1][n - 1][k]
-        for k in range(3)
-        if best[n - 1][n - 1][k] is not None
-    ]
-    candidates.sort(key=lambda item: (-item[0], item[1]))
-    return candidates[0]
+    answer = best[0][0][0]
+    return answer if answer is not None else (0, "")
 ```
 
 === EXTRACTED CODE ===
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
-    if not grid or not grid[0]:
+    n = len(grid)
+    if n == 0:
         return (0, "")
 
-    n = len(grid)
-    # best[r][c][mod] = (max sum to reach (r, c) in a move count ≡ mod (mod 3), path)
-    best = [[[None] * 3 for _ in range(n)] for _ in range(n)]
-    best[0][0][0] = (grid[0][0], "")
+    # best[r][c][phase] = (max sum from (r, c) through the end, path from here)
+    # phase = moves already made mod 3. Next move must be diagonal iff phase == 2.
+    best = [[[None for _ in range(3)] for _ in range(n)] for _ in range(n)]
+    for phase in range(3):
+        best[n - 1][n - 1][phase] = (grid[n - 1][n - 1], "")
 
-    # Moves only increase r+c, so increasing Manhattan distance is a valid topo order.
-    for dist in range(2 * n - 1):
-        for r in range(n):
+    for dist in range(2 * n - 3, -1, -1):
+        for r in range(max(0, dist - n + 1), min(dist, n - 1) + 1):
             c = dist - r
-            if c < 0 or c >= n:
-                continue
-            for mod in range(3):
-                state = best[r][c][mod]
-                if state is None or (r == n - 1 and c == n - 1):
-                    continue
+            value = grid[r][c]
+            for phase in range(3):
+                x_ok = r + 1 < n and c + 1 < n
+                right_ok = c + 1 < n
+                down_ok = r + 1 < n
+                forced = phase == 2
 
-                cur_sum, cur_path = state
-                # Move numbers 3, 6, 9, ... are exactly those taken when mod == 2.
-                must_diagonal = (mod + 1) % 3 == 0
-                can_r = c + 1 < n
-                can_d = r + 1 < n
-                can_x = can_r and can_d
-
-                if must_diagonal and can_x:
-                    options = [("X", r + 1, c + 1)]
+                if forced and x_ok:
+                    moves = (("X", r + 1, c + 1),)
                 else:
-                    options = []
-                    if can_r:
-                        options.append(("R", r, c + 1))
-                    if can_d:
-                        options.append(("D", r + 1, c))
-                    if can_x:
-                        options.append(("X", r + 1, c + 1))
+                    moves = []
+                    if right_ok:
+                        moves.append(("R", r, c + 1))
+                    if down_ok:
+                        moves.append(("D", r + 1, c))
+                    if (not forced) and x_ok:
+                        moves.append(("X", r + 1, c + 1))
 
-                for ch, nr, nc in options:
-                    new_sum = cur_sum + grid[nr][nc]
-                    new_path = cur_path + ch
-                    new_mod = (mod + 1) % 3
-                    prev = best[nr][nc][new_mod]
+                chosen = None
+                next_phase = (phase + 1) % 3
+                for move, nr, nc in moves:
+                    nxt = best[nr][nc][next_phase]
+                    if nxt is None:
+                        continue
+                    total = value + nxt[0]
+                    path = move + nxt[1]
                     if (
-                        prev is None
-                        or new_sum > prev[0]
-                        or (new_sum == prev[0] and new_path < prev[1])
+                        chosen is None
+                        or total > chosen[0]
+                        or (total == chosen[0] and path < chosen[1])
                     ):
-                        best[nr][nc][new_mod] = (new_sum, new_path)
+                        chosen = (total, path)
+                best[r][c][phase] = chosen
 
-    candidates = [
-        best[n - 1][n - 1][k]
-        for k in range(3)
-        if best[n - 1][n - 1][k] is not None
-    ]
-    candidates.sort(key=lambda item: (-item[0], item[1]))
-    return candidates[0]
+    answer = best[0][0][0]
+    return answer if answer is not None else (0, "")
