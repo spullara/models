@@ -1,19 +1,16 @@
 Model: grok-4.20-0309-non-reasoning
 Provider: grok
-Evaluated: 2026-12-25T22:40:07.334260+00:00
+Evaluated: 2026-12-27T07:27:06.812652+00:00
 
 === TIMING ===
-Response time: 3.53s
+Response time: 3.57s
 
 === CODE EXTRACTION ===
 Method: markdown_python
 Syntax valid: YES
 
 === EXECUTION ===
-Returned sum: 60
-Calculated sum: 60
-Sum matches: YES
-Path valid: YES
+Execution Error: string index out of range
 
 === RAW RESPONSE ===
 **Answer:**
@@ -27,51 +24,53 @@ def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
     if n == 1:
         return (grid[0][0], "")
     
-    # dp[i][j][k] = (max_sum, path) when arriving at (i,j) after k moves
-    dp = [[ [(-float('inf'), "") for _ in range(n*n)] for _ in range(n)] for _ in range(n)]
-    
-    # Starting position
+    # dp[i][j][k]: max sum to reach (i,j) after k moves, with path
+    # We only need to track moves % 3
+    INF = float('-inf')
+    dp = [[[INF, ""] for _ in range(n)] for _ in range(n)]
     dp[0][0][0] = (grid[0][0], "")
     
     directions = [(0, 1, 'R'), (1, 0, 'D'), (1, 1, 'X')]
     
-    for moves in range(n*n - 1):
-        for i in range(n):
-            for j in range(n):
-                if dp[i][j][moves][0] == -float('inf'):
+    for i in range(n):
+        for j in range(n):
+            for moves in range(n * 2):  # max possible moves
+                if dp[i][j][moves % 3][0] == INF:
                     continue
+                current_sum, path = dp[i][j][moves % 3]
                 
-                current_sum, path = dp[i][j][moves]
                 must_diagonal = (moves + 1) % 3 == 0
                 
-                for di, dj, char in directions:
+                for di, dj, move_char in directions:
                     ni, nj = i + di, j + dj
-                    if 0 <= ni < n and 0 <= nj < n:
-                        # Enforce diagonal rule
-                        if must_diagonal and char != 'X':
-                            if (i + 1 < n and j + 1 < n):  # diagonal was possible but we didn't take it
-                                continue
-                        new_sum = current_sum + grid[ni][nj]
-                        new_path = path + char
-                        new_moves = moves + 1
-                        
-                        # Update if better
-                        if new_sum > dp[ni][nj][new_moves][0]:
-                            dp[ni][nj][new_moves] = (new_sum, new_path)
+                    if ni >= n or nj >= n:
+                        continue
+                    
+                    # Check if diagonal is required but not possible
+                    if must_diagonal and move_char != 'X':
+                        if i + 1 < n and j + 1 < n:  # diagonal IS possible
+                            continue  # must take X if possible
+                    
+                    new_sum = current_sum + grid[ni][nj]
+                    new_path = path + move_char
+                    new_moves = moves + 1
+                    mod = new_moves % 3
+                    
+                    if new_sum > dp[ni][nj][mod][0]:
+                        dp[ni][nj][mod] = (new_sum, new_path)
     
-    # Find best path that reaches bottom-right with any number of moves
-    best_sum = -float('inf')
+    # Find best at bottom-right
+    best_sum = INF
     best_path = ""
-    
-    for k in range(n*n):
+    for k in range(3):
         if dp[n-1][n-1][k][0] > best_sum:
             best_sum = dp[n-1][n-1][k][0]
             best_path = dp[n-1][n-1][k][1]
     
-    return (best_sum, best_path)
+    return (int(best_sum), best_path)
 ```
 
-**Note**: This solution uses 3D DP where the third dimension tracks the number of moves made so far (to correctly apply the "every 3rd move must be diagonal" rule). It explores Right, Down, and Diagonal moves while strictly enforcing the diagonal constraint when required and possible. The function returns the maximum achievable sum and the corresponding path string.
+**Note**: This implementation uses dynamic programming with state `(i, j, moves % 3)` to track the maximum sum reachable at each cell with the correct move count modulo 3, enforcing the "every 3rd move must be diagonal if possible" rule. It returns both the maximum sum and the corresponding path string using 'R', 'D', and 'X'.
 
 === EXTRACTED CODE ===
 def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
@@ -82,45 +81,47 @@ def solve_grid(grid: list[list[int]]) -> tuple[int, str]:
     if n == 1:
         return (grid[0][0], "")
     
-    # dp[i][j][k] = (max_sum, path) when arriving at (i,j) after k moves
-    dp = [[ [(-float('inf'), "") for _ in range(n*n)] for _ in range(n)] for _ in range(n)]
-    
-    # Starting position
+    # dp[i][j][k]: max sum to reach (i,j) after k moves, with path
+    # We only need to track moves % 3
+    INF = float('-inf')
+    dp = [[[INF, ""] for _ in range(n)] for _ in range(n)]
     dp[0][0][0] = (grid[0][0], "")
     
     directions = [(0, 1, 'R'), (1, 0, 'D'), (1, 1, 'X')]
     
-    for moves in range(n*n - 1):
-        for i in range(n):
-            for j in range(n):
-                if dp[i][j][moves][0] == -float('inf'):
+    for i in range(n):
+        for j in range(n):
+            for moves in range(n * 2):  # max possible moves
+                if dp[i][j][moves % 3][0] == INF:
                     continue
+                current_sum, path = dp[i][j][moves % 3]
                 
-                current_sum, path = dp[i][j][moves]
                 must_diagonal = (moves + 1) % 3 == 0
                 
-                for di, dj, char in directions:
+                for di, dj, move_char in directions:
                     ni, nj = i + di, j + dj
-                    if 0 <= ni < n and 0 <= nj < n:
-                        # Enforce diagonal rule
-                        if must_diagonal and char != 'X':
-                            if (i + 1 < n and j + 1 < n):  # diagonal was possible but we didn't take it
-                                continue
-                        new_sum = current_sum + grid[ni][nj]
-                        new_path = path + char
-                        new_moves = moves + 1
-                        
-                        # Update if better
-                        if new_sum > dp[ni][nj][new_moves][0]:
-                            dp[ni][nj][new_moves] = (new_sum, new_path)
+                    if ni >= n or nj >= n:
+                        continue
+                    
+                    # Check if diagonal is required but not possible
+                    if must_diagonal and move_char != 'X':
+                        if i + 1 < n and j + 1 < n:  # diagonal IS possible
+                            continue  # must take X if possible
+                    
+                    new_sum = current_sum + grid[ni][nj]
+                    new_path = path + move_char
+                    new_moves = moves + 1
+                    mod = new_moves % 3
+                    
+                    if new_sum > dp[ni][nj][mod][0]:
+                        dp[ni][nj][mod] = (new_sum, new_path)
     
-    # Find best path that reaches bottom-right with any number of moves
-    best_sum = -float('inf')
+    # Find best at bottom-right
+    best_sum = INF
     best_path = ""
-    
-    for k in range(n*n):
+    for k in range(3):
         if dp[n-1][n-1][k][0] > best_sum:
             best_sum = dp[n-1][n-1][k][0]
             best_path = dp[n-1][n-1][k][1]
     
-    return (best_sum, best_path)
+    return (int(best_sum), best_path)
