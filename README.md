@@ -1,24 +1,15 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-27 07:32:45
+Last updated: 2026-12-28 08:58:19
 
-## Updates This Week (2026-12-21 to 2026-12-27)
+## Updates This Week (2026-12-22 to 2026-12-28)
 
-### Anthropic
-
-**Added**
-
-- claude-opus-5-6 (added: 2026-12-21)
-- claude-sonnet-5-6 (added: 2026-12-21)
-
-### Mistral
+### Kimi
 
 **Added**
 
-- voxtral-mini-transcribe-3-1 (added: 2026-12-21)
-- voxtral-mini-transcribe-realtime-3-1 (added: 2026-12-21)
-- voxtral-small-transcribe-3-1 (added: 2026-12-21)
+- kimi-k3.2-flash (added: 2026-12-28)
 
 ### NVIDIA
 
@@ -42,7 +33,7 @@ Model counts shown as: **Available/Deleted**
 
 **DeepSeek**: 2/4
 
-**Kimi**: 6/14
+**Kimi**: 7/14
 
 **Qwen**: 107/115
 
@@ -696,6 +687,7 @@ Model counts shown as: **Available/Deleted**
 
 ### Current Models
 
+- kimi-k3.2-flash (added: 2026-12-28)
 - kimi-k3.1-pro-highspeed (added: 2026-10-23)
 - kimi-k3.1-pro (added: 2026-10-23)
 - kimi-k3 (added: 2026-07-16)
