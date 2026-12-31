@@ -1,9 +1,9 @@
 These are the model lists from OpenAI, Anthropic, Gemini, Grok, Mistral, DeepSeek, Kimi, Qwen, and Meta.
 It is updated automatically when model files change.
 
-Last updated: 2026-12-28 08:58:19
+Last updated: 2026-12-31 10:34:23
 
-## Updates This Week (2026-12-22 to 2026-12-28)
+## Updates This Week (2026-12-25 to 2026-12-31)
 
 ### Kimi
 
@@ -11,11 +11,11 @@ Last updated: 2026-12-28 08:58:19
 
 - kimi-k3.2-flash (added: 2026-12-28)
 
-### NVIDIA
-
 **Deleted**
 
-- nvidia/nemotron-3-nano-30b-a3b (deleted: 2026-12-22)
+- kimi-k2.6 (deleted: 2026-12-31)
+- kimi-k2.7-code (deleted: 2026-12-31)
+- kimi-k2.7-code-highspeed (deleted: 2026-12-31)
 
 ## Summary
 
@@ -33,7 +33,7 @@ Model counts shown as: **Available/Deleted**
 
 **DeepSeek**: 2/4
 
-**Kimi**: 7/14
+**Kimi**: 4/17
 
 **Qwen**: 107/115
 
@@ -691,12 +691,12 @@ Model counts shown as: **Available/Deleted**
 - kimi-k3.1-pro-highspeed (added: 2026-10-23)
 - kimi-k3.1-pro (added: 2026-10-23)
 - kimi-k3 (added: 2026-07-16)
-- kimi-k2.7-code-highspeed (added: 2026-06-15)
-- kimi-k2.7-code (added: 2026-06-12)
-- kimi-k2.6 (added: 2026-04-20)
 
 ### Deleted Models
 
+- kimi-k2.7-code-highspeed (deleted: 2026-12-31)
+- kimi-k2.7-code (deleted: 2026-12-31)
+- kimi-k2.6 (deleted: 2026-12-31)
 - moonshot-v1-auto (deleted: 2026-08-31)
 - moonshot-v1-8k-vision-preview (deleted: 2026-08-31)
 - moonshot-v1-8k (deleted: 2026-08-31)
